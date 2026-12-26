@@ -1,0 +1,46 @@
+ACCEPTED unmodified logs
+REJECTED unproved input in an axiom report
+REJECTED lost Mayer-Vietoris proof
+REJECTED Bing fed into separation
+REJECTED cycle from model into nonvanishing
+REJECTED altered interface
+REJECTED missing module in replay
+REJECTED absent concrete smoke test
+REJECTED Bing fed into final proof
+REJECTED lost direct proof
+REJECTED lost unconditional test
+REJECTED midset dependence in topological construction
+REJECTED missing carrier test
+REJECTED two-component proof uses a local law
+REJECTED missing restriction obstruction
+REJECTED carrier recognition uses its converse
+REJECTED pair assumption in the carrier route
+REJECTED midsets used to construct the side law
+REJECTED union law imported by the midset theorem
+REJECTED missing literal Bing theorem
+REJECTED side vanishing fed into the obstruction proof
+REJECTED midset dependence in the arc theorem
+REJECTED recognition used to deduce the local bounds
+REJECTED Bing inserted into the original metric proof
+REJECTED no replay exit record
+REJECTED failed replay without exit record
+REJECTED broken source paired with archived results
+REJECTED renamed theorem with unchanged distinct count
+REJECTED extra premise in the printed type of Bing
+REJECTED checker failure despite zero status
+REJECTED nonzero replay status
+REJECTED duplicate replay module
+REJECTED absent fresh replay
+REJECTED absent audit graph
+REJECTED missing run manifest
+REJECTED weakened public statement transcript
+REJECTED separation fed into circle extraction
+REJECTED pair deletion hidden in the line criterion
+REJECTED altered auxiliary log
+REJECTED different toolchain with unchanged logs
+REJECTED dependency pin changed
+REJECTED changed compiler fingerprint
+REJECTED missing manifest digest
+REJECTED weakened challenge
+REJECTED damaged solution
+REJECTED changed comparator target

@@ -1,0 +1,3 @@
+'CircleMidsets.Bing.recognize_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleMidsets.Bing.sphere_iff_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kline test complete

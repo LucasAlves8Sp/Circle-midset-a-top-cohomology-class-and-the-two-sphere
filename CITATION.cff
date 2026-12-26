@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Circle midsets, a top cohomology class, and the two-sphere"
+type: article
+authors:
+  - family-names: "Alves de Almeida"
+    given-names: "Lucas"
+    affiliation: "Independent researcher"
+version: v1
+date-released: 2026-12-26
+license: CC-BY-4.0
+repository-code: "https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere"
+keywords:
+  - midset
+  - bisector
+  - equidistant set
+  - metric continuum
+  - sphere characterization
+  - "Čech cohomology"
+  - Lean 4

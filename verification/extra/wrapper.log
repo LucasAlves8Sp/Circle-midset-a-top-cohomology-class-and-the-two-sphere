@@ -1,0 +1,6 @@
+'CircleMidsetsChallenge.sphere_midset_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem CircleMidsetsChallenge.sphere_midset_conjecture.{u} : ∀ {X : Type u} [inst : MetricSpace X] [CompactSpace X]
+  [Nontrivial X],
+  (∀ (a b : X), a ≠ b → Nonempty (↑{x | dist x a = dist x b} ≃ₜ ↑(Metric.sphere 0 1))) →
+    Nonempty (X ≃ₜ ↑(Metric.sphere 0 1)) :=
+fun {X} [MetricSpace X] [CompactSpace X] [Nontrivial X] h => CircleMidsets.unconditional h

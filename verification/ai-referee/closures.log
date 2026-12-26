@@ -1,0 +1,90 @@
+CircleMidsetsChallenge.sphere_midset_conjecture
+   closure 40156 constants, 1073 project constants in 103 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'CutLaws', 'Criteria', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+   absent:   ['BingCharacterization', 'bing', 'SeparatesCircles', 'Pairs', 'UnionLaw', 'SideLaw', 'FullCarrier']
+CircleMidsets.unconditional
+   closure 40155 constants, 1073 project constants in 103 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'CutLaws', 'Criteria', 'recognize', 'uniformize', 'round', 'S2']
+   absent:   ['BingCharacterization', 'bing', 'SeparatesCircles', 'Pairs', 'UnionLaw', 'SideLaw', 'FullCarrier']
+CircleMidsets.bing
+   closure 40585 constants, 1408 project constants in 139 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'BingCharacterization', 'SeparatesCircles', 'Pairs', 'CutLaws', 'Criteria', 'UnionLaw', 'recognize', 'uniformize', 'round', 'S2']
+   absent:   ['SideLaw', 'FullCarrier', 'unconditional']
+CircleMidsets.Cech.model
+   closure 12694 constants, 136 project constants in 10 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['CohomologyData']
+   absent:   ['HasSphericalMidsets', 'theoremB', 'BingCharacterization', 'bing', 'SeparatesCircles', 'Pairs', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.theoremB_of_interface
+   closure 39483 constants, 694 project constants in 67 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['HasSphericalMidsets', 'CohomologyData']
+   absent:   ['Cech.model', 'BingCharacterization', 'bing', 'SeparatesCircles', 'Pairs', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.Cech.nonvanishing
+   closure 39623 constants, 809 project constants in 78 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB']
+   absent:   ['BingCharacterization', 'bing', 'SeparatesCircles', 'Pairs', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.Cech.separation
+   closure 39678 constants, 849 project constants in 82 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB']
+   absent:   ['BingCharacterization', 'bing', 'SeparatesCircles', 'Pairs', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.CohomologyData.sweep_exists
+   closure 37757 constants, 439 project constants in 45 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['HasSphericalMidsets', 'CohomologyData']
+   absent:   ['Cech.model', 'theoremB', 'BingCharacterization', 'bing', 'SeparatesCircles', 'Pairs', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.CohomologyData.exchange
+   closure 37598 constants, 252 project constants in 34 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['HasSphericalMidsets', 'CohomologyData']
+   absent:   ['Cech.model', 'theoremB', 'BingCharacterization', 'bing', 'SeparatesCircles', 'Pairs', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.Bing.criteria
+   closure 39710 constants, 879 project constants in 86 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'CutLaws', 'Criteria']
+   absent:   ['BingCharacterization', 'bing', 'SeparatesCircles', 'Pairs', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.Bing.round
+   closure 28160 constants, 6 project constants in 4 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['HasSphericalMidsets', 'S2']
+   absent:   ['CohomologyData', 'Cech.model', 'theoremB', 'BingCharacterization', 'bing', 'SeparatesCircles', 'Pairs', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'unconditional']
+CircleMidsets.Bing.uniformize
+   closure 37157 constants, 276 project constants in 31 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['CutLaws', 'Criteria']
+   absent:   ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'BingCharacterization', 'bing', 'SeparatesCircles', 'Pairs', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'round', 'unconditional', 'S2']
+CircleMidsets.Bing.Mark.expose
+   closure 36939 constants, 389 project constants in 49 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['Pairs']
+   absent:   ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'BingCharacterization', 'bing', 'SeparatesCircles', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.Bing.Mark.exposed
+   closure 36944 constants, 394 project constants in 49 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['Pairs']
+   absent:   ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'BingCharacterization', 'bing', 'SeparatesCircles', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.Bing.Menger.three
+   closure 17954 constants, 125 project constants in 16 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: []
+   absent:   ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'BingCharacterization', 'bing', 'SeparatesCircles', 'Pairs', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.Bing.split_of_kline
+   closure 36941 constants, 391 project constants in 50 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['SeparatesCircles', 'Pairs']
+   absent:   ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'BingCharacterization', 'bing', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.Bing.union_of_kline
+   closure 36956 constants, 406 project constants in 50 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['SeparatesCircles', 'Pairs']
+   absent:   ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'BingCharacterization', 'bing', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.Bing.cuts_of_kline
+   closure 37129 constants, 465 project constants in 58 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['SeparatesCircles', 'Pairs', 'CutLaws', 'UnionLaw']
+   absent:   ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'BingCharacterization', 'bing', 'Criteria', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'unconditional', 'S2']
+CircleMidsets.Bing.kline
+   closure 40583 constants, 1406 project constants in 139 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'SeparatesCircles', 'Pairs', 'CutLaws', 'Criteria', 'UnionLaw', 'recognize', 'uniformize', 'round', 'S2']
+   absent:   ['BingCharacterization', 'bing', 'SideLaw', 'FullCarrier', 'unconditional']
+CircleMidsets.Bing.sides_of_kline
+   closure 40646 constants, 1462 project constants in 145 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+   contains: ['HasSphericalMidsets', 'CohomologyData', 'Cech.model', 'theoremB', 'SeparatesCircles', 'Pairs', 'CutLaws', 'Criteria', 'UnionLaw', 'SideLaw', 'FullCarrier', 'recognize', 'uniformize', 'round', 'S2']
+   absent:   ['BingCharacterization', 'bing', 'unconditional']
+project theorem constants 1489 project constants 1981
+project constants with other axioms []
+modules NOT used by the main theorem 46 ['CircleMidsets.Bing.Accumulation', 'CircleMidsets.Bing.ArcTheorem', 'CircleMidsets.Bing.Augment', 'CircleMidsets.Bing.Batches', 'CircleMidsets.Bing.Bridge', 'CircleMidsets.Bing.Budget', 'CircleMidsets.Bing.Carriage', 'CircleMidsets.Bing.Carrier', 'CircleMidsets.Bing.Characterization', 'CircleMidsets.Bing.Colors', 'CircleMidsets.Bing.CompactTest', 'CircleMidsets.Bing.ComponentInjection', 'CircleMidsets.Bing.Detection', 'CircleMidsets.Bing.Equivalence', 'CircleMidsets.Bing.Escape', 'CircleMidsets.Bing.Expansion', 'CircleMidsets.Bing.Exposure', 'CircleMidsets.Bing.Families', 'CircleMidsets.Bing.Kline', 'CircleMidsets.Bing.LocalChoice', 'CircleMidsets.Bing.Mark', 'CircleMidsets.Bing.Matching', 'CircleMidsets.Bing.MinimalMark', 'CircleMidsets.Bing.Obstruction', 'CircleMidsets.Bing.Packing', 'CircleMidsets.Bing.Pieces', 'CircleMidsets.Bing.Ports', 'CircleMidsets.Bing.Reduction', 'CircleMidsets.Bing.Region', 'CircleMidsets.Bing.Replace', 'CircleMidsets.Bing.Reroute', 'CircleMidsets.Bing.Sides', 'CircleMidsets.Bing.Spokes', 'CircleMidsets.Bing.Stops', 'CircleMidsets.Bing.Surgery', 'CircleMidsets.Bing.Transport', 'CircleMidsets.Bing.Union', 'CircleMidsets.Bing.Variation', 'CircleMidsets.Bing.Vote', 'CircleMidsets.Bing.Windows', 'CircleMidsets.Bing.Witness', 'CircleMidsets.Cech.Ambient', 'CircleMidsets.Cech.Functor', 'CircleMidsets.Cech.Limit', 'CircleMidsets.Cech.Nerves', 'CircleMidsets.Cech.Prism']
+project constants used by neither main nor bing 570
+partial helpers reachable from any theorem: []
+recognize direct project deps ['CircleMidsets.Bing.Criteria', 'CircleMidsets.S2', 'CircleMidsets.Bing.Criteria', 'CircleMidsets.Bing.criteria', 'CircleMidsets.Bing.round', 'CircleMidsets.Bing.round_nontrivial', 'CircleMidsets.Bing.uniformize', 'CircleMidsets.S2']
+unknown-space side `criteria`: contains round? False uniformize? False S2? False
+round-sphere side `round`: project constants ['CircleMidsets.Bing.round', 'CircleMidsets.Bing.round_iff', 'CircleMidsets.S1', 'CircleMidsets.S2', 'SphereMidsets.HasSphericalMidsets', 'SphereMidsets.midset']
+uniformize: contains S2? False midset? False Cech? False ChartedSpace? True
+bing with round target removed: midset? False Cech? False CohomologyData? False project constants 624

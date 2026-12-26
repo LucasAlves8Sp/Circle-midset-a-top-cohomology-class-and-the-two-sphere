@@ -1,0 +1,36 @@
+Original ZIP SHA256 097634022e35b005751e6708cb0231165040d52ca7c71169a389b6cf60970c2f
+Lean 4.35.0-rc2 | 11acb17ec6b07a8f9e9173e6845197929540936b
+Revision archives. Each tar pax comment was checked against the submitted revision.
+mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55 085d6c588ed23cf7e1832fc73a3fb908384305583efc4552f32bbaf60a4dc4e3
+plausible e50948299c4dc4a4c21b1c34b6a6a4fddc19f912 dd017984bdd26d3a0a9e2f77a84cddbaea2d543e698c0ec1b7da2e8e37220af1
+LeanSearchClient 95e037bfdc31d3916ac615446847fb01960e2719 672bb3918245047c73fa8ca990f64a0679adaa9bd4a8af38f0c5ca44fa7271c2
+importGraph 10930f8138f0462dbd744a91fc03a16fae0e046f f8604b3e346274a6047fb9bc4129c9c5c691b4a55052ee46762e5ab3a3a84fc5
+proofwidgets 4c70ac059693669e5756e32a7a94b57ee1e99dc5 fedf5bd97f97d6a675d6f3eb9d076e6d84f76d86a0d239fa272c30e383c05501
+aesop 75d936c7af167cc93fac0d31237682fc2204591d e62a224c7dff8422f313dc7ee06ac657b4ee81dd10e7f7ed1a3a80490cdd09eb
+Qq 786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334 84b4899b3d3ad1628259ada955c995139482a12e04ac002191658770a0da1d2a
+batteries ed9b316aabe389fec1ef43c3326ab48c7e59be42 646806d4b76ff8620d50f8205863123637b004c1ec2a33015d90a110cc7c2deb
+Cli 2842b9871b04862f944c032e34052cb9448ccb71 a5cb6dcba66edc8cfeac1a24d772eefebecee7fc68a33b0c2ad4191edf8c2a28
+Build used path entries for these revisions in the working lake-manifest.json.
+
+Earlier edition Circle_Midsets_C1_C6.zip
+SHA256 98705a80e4494156be4f9a9c463ce2d9194546753903428d04936f885f972f8c
+The first ZIP digest above refers to the original Lean submission.
+This edition uses the same toolchain and revision sources. Its project build
+directory was removed from the build path before the recorded clean build.
+The distributed manifest is the original Git-based file. Only the test
+environment resolved the same revisions via local paths.
+
+Immediate parent edition Circle_Midsets_Cech.zip
+SHA256 573d3c6f8f8e8218dcee3046f206ffd6dbdf1c743ba6efc6024c1470ddccf296
+The direct recognition revision adds twenty modules under CircleMidsets/Bing.
+The clean rebuild began after moving the existing project output directory away.
+The dependency revisions and toolchain are unchanged. The first replay used
+LEAN_NUM_THREADS=1. The second invocation used verify.py, including replay.
+
+Immediate parent Circle_Midsets_Sphere.zip
+SHA256 eec94a573173c26c51ea8853170487a804ea7c44740d662f9434912902574162
+All preexisting Lean library modules except the root import list are unchanged. The new library modules are in CircleMidsets/Bing. The prior audit has been preserved in sphere-audit.md. The supplied Lake Git manifest is unchanged. As in the preceding run, testing used the local dependency paths, with a fresh project build directory.
+
+Immediate parent Circle_Midsets_Kline.zip
+SHA256 0a8ec61bd1291948dd9adc8e1c36bcab4cd69ac651b8ed511c114408bc0045b3
+The earlier 118 modules below CircleMidsets/ are unchanged. The root imports one additional module, Bing.Characterization. The new proof consists of 30 modules. The supplied manifest still uses the original Git pins. Local testing reused the same dependency builds and began with a new project output directory. See kline-audit.md for the preceding revision.

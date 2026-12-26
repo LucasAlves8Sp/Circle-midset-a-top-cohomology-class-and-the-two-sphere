@@ -1,0 +1,14 @@
+PASS PalomarRegistry/PalomarSubmission metadata loader and mathlib-initiative/formalization.yaml v0.4 schema
+54F15 Continua and generalizations
+54F65 Topological characterizations of particular spaces
+54E35 Metric spaces, metrizability
+55N05 Čech types
+57K20 2-dimensional topology (including mapping class groups of surfaces, Teichmüller theory, curve complexes, etc.)
+../v04.json 69377af4b43a5eadc5525b43567b2ebf78f03864edb77d9b05ed10a9e497201c
+../lean/formalization.yaml 909f599d8e394e95a6d17411ab4691fd088fa785da101155eac340f2b5ea3d34
+scripts/orcid_validation.py 2f368bf27a27f150da1a03f502ff0f45845fce1d5ebcf8dcfcf10908b5d360b7
+scripts/submission_contract.py 264b7da57bd099b7cd4da15b580b32978671a60b8b396c60920f584176224cc3
+scripts/verification_errors.py ce58c4adc2f896a8ce69961d1f49ada7f571d86f9638a196f34197e3293cc776
+scripts/workflow_inputs.py 5b468ee9ccab21509d96a198941f37d2217ed77b3acd681a63eb63f89d42f20f
+taxonomies/arxiv-categories.json 3b339cf140a914c50bab39b1c44df2437ce3984bd09bb2150fcb0edd60eda776
+taxonomies/msc2020-codes.json b4de69f1f562da01e0f4580cecc0ab36098f5297bb7cdd669c8ec3b0d3606060

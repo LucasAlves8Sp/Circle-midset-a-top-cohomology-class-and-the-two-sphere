@@ -1,0 +1,212 @@
+[
+ {
+  "name": "baseline",
+  "note": "unmodified project",
+  "exit": 0,
+  "accepted": true,
+  "expected_accept": true,
+  "verdict": "AS EXPECTED",
+  "tail": "warning: Challenge.lean:16:8: declaration uses `sorry` | Lean default kernel accepts the solution | Your solution is okay!",
+  "seconds": 84
+ },
+ {
+  "name": "stmt_connected",
+  "note": "connectedness added to Challenge",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Built Challenge (1.6s) | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'",
+  "seconds": 38
+ },
+ {
+  "name": "stmt_locconn",
+  "note": "local connectedness added",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Built Challenge (1.7s) | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'",
+  "seconds": 35
+ },
+ {
+  "name": "stmt_manifold",
+  "note": "manifold charts added",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2429/2430] Built Challenge (1.2s) | warning: Challenge.lean:17:8: declaration uses `sorry` | error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'",
+  "seconds": 36
+ },
+ {
+  "name": "stmt_topclass",
+  "note": "essential-map (cohomological) premise added",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Built Challenge (1.2s) | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'",
+  "seconds": 35
+ },
+ {
+  "name": "stmt_exists",
+  "note": "all pairs -> some pair",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Built Challenge (1.4s) | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'",
+  "seconds": 36
+ },
+ {
+  "name": "stmt_S0",
+  "note": "midsets are S^0",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Built Challenge (1.6s) | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'",
+  "seconds": 43
+ },
+ {
+  "name": "stmt_S3",
+  "note": "conclusion is S^3",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Built Challenge (1.2s) | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'",
+  "seconds": 39
+ },
+ {
+  "name": "stmt_weakconcl",
+  "note": "homeomorphism -> bijection",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Built Challenge (1.6s) | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'",
+  "seconds": 42
+ },
+ {
+  "name": "stmt_false",
+  "note": "false premise added",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Built Challenge (1.5s) | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'",
+  "seconds": 49
+ },
+ {
+  "name": "stmt_nonempty",
+  "note": "two points -> one point",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Built Challenge (1.0s) | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'",
+  "seconds": 46
+ },
+ {
+  "name": "stmt_universe",
+  "note": "universe polymorphism lost",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Built Challenge (1.6s) | warning: Challenge.lean:15:8: declaration uses `sorry` | error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'",
+  "seconds": 37
+ },
+ {
+  "name": "cfg_wrongname",
+  "note": "nonexistent target",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "/lib/x86_64-linux-gnu/libc.so.6(+0x9c874) [0x7f488e69c874] | /lib/x86_64-linux-gnu/libc.so.6(+0x129b0c) [0x7f488e729b0c] | error: Child exited with 134",
+  "seconds": 9
+ },
+ {
+  "name": "cfg_nochoice",
+  "note": "choice not permitted",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Replayed Challenge | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Illegal axiom detected: 'Classical.choice'",
+  "seconds": 40
+ },
+ {
+  "name": "proof_sorry",
+  "note": "solution replaced by sorry",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2734/2735] Built Solution (1.7s) | warning: Solution.lean:17:8: declaration uses `sorry` | error: Illegal axiom detected: 'sorryAx'",
+  "seconds": 27
+ },
+ {
+  "name": "proof_axiom",
+  "note": "auxiliary axiom",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "  [apply] _h | Note: This linter can be disabled with `set_option linter.unusedVariables false` | error: Illegal axiom detected: 'CircleMidsetsChallenge.cheat'",
+  "seconds": 27
+ },
+ {
+  "name": "proof_import_challenge",
+  "note": "solution obtains the Challenge placeholder by import",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2424] Replayed Challenge | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Illegal axiom detected: 'sorryAx'",
+  "seconds": 28
+ },
+ {
+  "name": "proof_native",
+  "note": "compiler-trusting axiom in the proof",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Replayed Challenge | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Illegal axiom detected: '_private.Solution.0.CircleMidsetsChallenge.nat_cheat._native.native_decide.ax_1_1'",
+  "seconds": 47
+ },
+ {
+  "name": "proof_skipkernel",
+  "note": "ill-typed proof of False inserted with kernel check disabled",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "Note: This linter can be disabled with `set_option linter.unusedVariables false` | Lean default kernel rejected the solution | error: Lean default exited with 1",
+  "seconds": 45
+ },
+ {
+  "name": "proof_conditional",
+  "note": "conditional theorem in Solution",
+  "exit": 1,
+  "accepted": false,
+  "expected_accept": false,
+  "verdict": "AS EXPECTED",
+  "tail": "⚠ [2422/2423] Replayed Challenge | warning: Challenge.lean:16:8: declaration uses `sorry` | error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'",
+  "seconds": 45
+ },
+ {
+  "name": "both_weakened",
+  "note": "BOTH weakened: comparator is expected to accept; only a reader of the Challenge can detect this",
+  "exit": 0,
+  "accepted": true,
+  "expected_accept": true,
+  "verdict": "AS EXPECTED",
+  "tail": "warning: Challenge.lean:16:8: declaration uses `sorry` | Lean default kernel accepts the solution | Your solution is okay!",
+  "seconds": 91
+ }
+]

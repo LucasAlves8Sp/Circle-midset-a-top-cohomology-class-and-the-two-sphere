@@ -1,0 +1,9 @@
+leanexport c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954
+lean4lean baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97
+Export bytes 296256178 SHA256 be76c2f4adbb851d2ff8c9368f6cbb0a381ee2f54abfb110fba447fbdf8c0bff
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '11acb17ec6b07a8f9e9173e6845197929540936b', 'version': '4.35.0-rc2'}}
+Distinct project theorem names accounted for 1489 of 1489
+Exported theorem names including dependencies 30268
+Exported axioms ['Classical.choice', 'Quot.sound', 'propext']
+checked 39894 declarations
+PASS

@@ -1,0 +1,24 @@
+# nonexistent target
+# exit 1
+Resolving dependencies
+Building Challenge
+⚠ [2422/2423] Built Challenge (1.8s)
+warning: Challenge.lean:16:8: declaration uses `sorry`
+Build completed successfully (2423 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CircleMidsetsChallenge.nope, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+PANIC at LeanExport.dumpConstant LeanExport.Basic:254:48: Constant CircleMidsetsChallenge.nope not found in environment.
+backtrace:
+/home/claude/tools/lean-4.35.0-rc2-linux/bin/../lib/lean/libleanshared.so(+0x962cb85) [0x7f489802cb85]
+/home/claude/tools/lean-4.35.0-rc2-linux/bin/../lib/lean/libleanshared.so(+0x9623727) [0x7f4898023727]
+/home/claude/tools/lean-4.35.0-rc2-linux/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f489802380b]
+/home/claude/tools/lean-4.35.0-rc2-linux/bin/leanexport(panic spec at LeanExport.dumpConstant+0x279) [0x56142b13ad59]
+/home/claude/tools/lean-4.35.0-rc2-linux/bin/leanexport(List.forIn'.loop [arity↓] spec at LeanExport.dumpEnv+0x262) [0x56142b153d22]
+/home/claude/tools/lean-4.35.0-rc2-linux/bin/leanexport(LeanExport.dumpEnv [λ]+0x167) [0x56142b154197]
+/home/claude/tools/lean-4.35.0-rc2-linux/bin/leanexport(LeanExport.dumpEnv [boxed, λ]+0x13) [0x56142b1543f3]
+/home/claude/tools/lean-4.35.0-rc2-linux/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f4898034220]
+/home/claude/tools/lean-4.35.0-rc2-linux/bin/leanexport(LeanExport.M.run [arity↓]+0x33) [0x56142b12c863]
+/home/claude/tools/lean-4.35.0-rc2-linux/bin/../lib/lean/libleanshared.so(+0x9621107) [0x7f4898021107]
+/home/claude/tools/lean-4.35.0-rc2-linux/bin/../lib/lean/libleanshared.so(+0x962177a) [0x7f489802177a]
+/lib/x86_64-linux-gnu/libc.so.6(+0x9c874) [0x7f488e69c874]
+/lib/x86_64-linux-gnu/libc.so.6(+0x129b0c) [0x7f488e729b0c]
+error: Child exited with 134

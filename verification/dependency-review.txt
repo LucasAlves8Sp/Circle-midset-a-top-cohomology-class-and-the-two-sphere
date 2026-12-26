@@ -1,0 +1,56 @@
+151 modules, 1981 names, 10454 distinct edges
+1492 theorem records, 1489 distinct theorem names
+Repeated names [('CircleMidsets.CohomologyOps.mvRes.eq_1', 2), ('CircleMidsets.CohomologyOps.res.congr_simp', 3)]
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+30 cyclic name components including singleton loops, none through a theorem
+   CircleMidsets.Bing.CutLaws CircleMidsets.Bing.CutLaws.mk
+   CircleMidsets.Bing.Criteria CircleMidsets.Bing.Criteria.mk
+   SphereMidsets.Peano.ULCData SphereMidsets.Peano.ULCData.mk
+   SphereMidsets.Peano.StageP SphereMidsets.Peano.StageP.mk
+   CircleMidsets.Bing.Corr CircleMidsets.Bing.Corr.mk
+   CircleMidsets.Bing.Match CircleMidsets.Bing.Match.mk
+   CircleMidsets.Bing.Chord CircleMidsets.Bing.Chord.mk
+   CircleMidsets.Bing.Jordan CircleMidsets.Bing.Jordan.mk
+   CircleMidsets.Bing.Split CircleMidsets.Bing.Split.mk
+   CircleMidsets.Bing.Fork CircleMidsets.Bing.Fork.mk
+   CircleMidsets.CohomologyOps CircleMidsets.CohomologyOps.mk
+   CircleMidsets.CohomologyData CircleMidsets.CohomologyData.mk
+   CircleMidsets.Bing.Glue CircleMidsets.Bing.Glue.mk
+   CircleMidsets.Bing.Mark CircleMidsets.Bing.Mark.mk
+   CircleMidsets.Bing.Mark.Escape CircleMidsets.Bing.Mark.Escape.mk
+   CircleMidsets.Bing.Mark.Link CircleMidsets.Bing.Mark.Link.mk
+   CircleMidsets.Bing.Mark.Spoke CircleMidsets.Bing.Mark.Spoke.mk
+   CircleMidsets.Bing.Mark.Region CircleMidsets.Bing.Mark.Region.mk
+   CircleMidsets.Bing.Mark.Replacement CircleMidsets.Bing.Mark.Replacement.mk
+   CircleMidsets.Bing.Mark.Three CircleMidsets.Bing.Mark.Three.mk
+   CircleMidsets.Bing.Witness CircleMidsets.Bing.Witness.mk
+   CircleMidsets.Bing.Port CircleMidsets.Bing.Port.mk
+   CircleMidsets.Triod CircleMidsets.Triod.mk
+   CircleMidsets.Bing.Pairing CircleMidsets.Bing.Pairing.mk
+   CircleMidsets.Bing.Stage CircleMidsets.Bing.Stage.join CircleMidsets.Bing.Stage.leaf
+   CircleMidsets.Bing.Tight CircleMidsets.Bing.Tight.mk
+   CircleMidsets.Bing.Menger.Fan CircleMidsets.Bing.Menger.Fan.mk
+   CircleMidsets.Bing.Stage.below CircleMidsets.Bing.Stage.below.join CircleMidsets.Bing.Stage.below.leaf
+   CircleMidsets.Cech.alt._unsafe_rec
+   CircleMidsets.Cech.prism._unsafe_rec
+Unreachable partial helpers ['CircleMidsets.Cech.alt._unsafe_rec', 'CircleMidsets.Cech.prism._unsafe_rec']
+Reachable project names, root included
+  136  Cech.model
+  809  Cech.nonvanishing
+  849  Cech.separation
+  751  Bing.component_injection
+  276  Bing.uniformize
+   79  Bing.Menger.arcs
+  389  Bing.Mark.expose
+  394  Bing.Mark.exposed
+  391  Bing.split_of_kline
+  406  Bing.union_of_kline
+  465  Bing.cuts_of_kline
+   65  Bing.global_line_of_tiny
+  162  Bing.cutLaws_of_line
+  261  Bing.cutLaws_of_carrier
+ 1073  unconditional
+ 1408  bing
+ 1462  Bing.sides_of_kline
+624 names after isolating the round target, no midset definition or concrete model
+PASS

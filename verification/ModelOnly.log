@@ -1,0 +1,26 @@
+CircleMidsets.Cech.directLimit.{u, v} {X : Type u} [MetricSpace X] {i : ℕ} {Y P : Set X} (cy : IsCompact Y)
+  (cp : IsCompact P) {M : Type v} [AddCommGroup M] [Module F2 M] (L : (r : ℝ) → 0 < r → Cech.Stage i Y P r →ₗ[F2] M)
+  (compat :
+    ∀ {r s : ℝ} (hr : 0 < r) (hs : 0 < s) (e : s ≤ r) (z : Cech.Stage i Y P r),
+      (L s hs) ((Cech.shrink i Y P e) z) = (L r hr) z) :
+  ∃! u, ∀ (r : ℝ) (hr : 0 < r) (z : Cech.Stage i Y P r), u ((Cech.toH i Y P hr) z) = (L r hr) z
+CircleMidsets.Cech.pull_id.{u} {X : Type u} [MetricSpace X] (i : ℕ) (P : Set X) : Cech.pull i ⋯ ⋯ = LinearMap.id
+CircleMidsets.Cech.pull_comp.{u, v, w} {X : Type u} {Y : Type v} {W : Type w} [MetricSpace X] [MetricSpace Y]
+  [MetricSpace W] {P : Set X} {Q : Set Y} {T : Set W} {φ : X → Y} {ψ : Y → W} (i : ℕ) (c : Continuous φ)
+  (b : MapsTo φ P Q) (c' : Continuous ψ) (b' : MapsTo ψ Q T) : Cech.pull i c b ∘ₗ Cech.pull i c' b' = Cech.pull i ⋯ ⋯
+CircleMidsets.Cech.induced_inclusion.{u} {X : Type u} [MetricSpace X] {A P : Set X} (i : ℕ) {D R : Set X} (a : A ⊆ D)
+  (b : P ⊆ R) (p : P ⊆ A) : Cech.induced i ⋯ ⋯ p ⋯ = Cech.res i a b
+CircleMidsets.Cech.prism_eq.{u, v} {X : Type u} {Y : Type v} (φ ψ : X → Y) (n : ℕ) (f : Cech.C Y (n + 1)) :
+  (Cech.pre (n + 1) ψ) f - (Cech.pre (n + 1) φ) f - (Cech.d n) (Cech.prism φ ψ n f) =
+    Cech.prism φ ψ (n + 1) ((Cech.d (n + 1)) f)
+CircleMidsets.Cech.intrinsic_bijective.{u} {X : Type u} [MetricSpace X] {A P : Set X} (i : ℕ) (ca : IsCompact A)
+  (p : P ⊆ A) : Function.Bijective ⇑(Cech.intrinsic i A P)
+CircleMidsets.Cech.ambientEquiv.{u} {X : Type u} [MetricSpace X] {A P : Set X} (i : ℕ) (ca : IsCompact A) (p : P ⊆ A) :
+  Cech.H i A P ≃ₗ[F2] Cech.PairH i (Subtype.val ⁻¹' P)
+CircleMidsets.Cech.traces_cofinal.{u, u_1} {X : Type u} [MetricSpace X] {Y : Set X} {ι : Type u_1} (cy : IsCompact Y)
+  (U : ι → Set ↑Y) (ho : ∀ (j : ι), IsOpen (U j)) (cover : ∀ (x : ↑Y), ∃ j, x ∈ U j) :
+  ∃ r, 0 < r ∧ ∀ (a : X), (∃ x, ↑x ∈ Metric.ball a r) → ∃ j, ∀ (y : ↑Y), ↑y ∈ Metric.ball a r → y ∈ U j
+CircleMidsets.Cech.total_representative.{u} {X : Type u} [MetricSpace X] {Y P : Set X} {n : ℕ} (r : ℝ) (py : P ⊆ Y)
+  (f : { t // Cech.Nerve Y r t } → F2) (relative : ∀ (t : { t // Cech.Nerve Y r t }), Cech.Nerve P r ↑t → f t = 0) :
+  ∃ g, Cech.On P r g ∧ ∀ (t : Fin n → X) (h : Cech.Nerve Y r t), g t = f ⟨t, h⟩
+model test complete

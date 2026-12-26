@@ -1,0 +1,4 @@
+SHA256 be76c2f4adbb851d2ff8c9368f6cbb0a381ee2f54abfb110fba447fbdf8c0bff
+Records {'axiom': 3, 'ctors': 968, 'def': 8714, 'inductive': 881, 'opaque': 27, 'quot': 4, 'recs': 883, 'thm': 30268, 'types': 881}
+Nonaxiom declaration records counting inductive blocks once 39894
+Expanded declaration count including axioms, constructors and recursors 41748

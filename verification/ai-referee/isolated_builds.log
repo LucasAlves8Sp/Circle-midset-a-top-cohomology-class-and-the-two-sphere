@@ -1,0 +1,48 @@
+=== CircleMidsets.Bing.Mark.exposed
+root CircleMidsets.Bing.Mark.exposed in CircleMidsets.Bing.Exposure | live modules 49 of 150 | dropped: 101
+lines kept 7434
+Build completed successfully (2681 jobs).
+=== CircleMidsets.Bing.cuts_of_kline
+root CircleMidsets.Bing.cuts_of_kline in CircleMidsets.Bing.Characterization | live modules 58 of 150 | dropped: 92
+lines kept 9184
+Build completed successfully (2690 jobs).
+=== CircleMidsets.Bing.uniformize
+root CircleMidsets.Bing.uniformize in CircleMidsets.Bing.Uniformize | live modules 31 of 150 | dropped: 119
+lines kept 5061
+Build completed successfully (2663 jobs).
+=== CircleMidsets.unconditional
+root CircleMidsets.unconditional in CircleMidsets.Bing.Round | live modules 103 of 150 | dropped: 47
+lines kept 23190
+Build completed successfully (2735 jobs).
+--- check iso11
+'CircleMidsets.Bing.Mark.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CircleMidsets.Bing.Mark.exposed : ∀ {X : Type u_1} [inst : MetricSpace X] [CompactSpace X] [ConnectedSpace X]
+  [LocallyConnectedSpace X] [Nontrivial X],
+  (∀ (a b : X), a ≠ b → IsConnected {a, b}ᶜ) →
+    ∀ (P Q : Set X),
+      IsOpen P →
+        IsOpen Q →
+          IsPreconnected (P ∪ Q)ᶜ →
+            ∀ (w : X → ZMod 2),
+              CircleMidsets.Bing.Mark.locallyOn (P ∩ Q) w →
+                ¬CircleMidsets.Bing.Mark.solution P Q w (P ∪ Q) →
+                  ∃ J ⊆ P ∪ Q,
+                    Nonempty (↑J ≃ₜ ↑(Metric.sphere 0 1)) ∧
+                      IsPreconnected Jᶜ ∧ ∀ (U : Set X), IsOpen U → J ⊆ U → ¬CircleMidsets.Bing.Mark.solution P Q w U
+Unknown identifier `CircleMidsets.recognize`
+Unknown identifier `CircleMidsets.Bing.CutLaws`
+Unknown identifier `CircleMidsets.CohomologyData`
+Unknown identifier `SphereMidsets.midset`
+Unknown identifier `CircleMidsets.Bing.SeparatesCircles`
+--- check uniformize
+'CircleMidsets.Bing.uniformize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CircleMidsets.Bing.uniformize : ∀ {X : Type u_1} {Y : Type u_2} [inst : MetricSpace X] [inst_1 : MetricSpace Y]
+Unknown identifier `CircleMidsets.S2`
+Unknown identifier `SphereMidsets.midset`
+Unknown identifier `CircleMidsets.CohomologyData`
+--- check main
+'CircleMidsets.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Unknown identifier `CircleMidsets.bing`
+Unknown identifier `CircleMidsets.BingCharacterization`
+Unknown identifier `CircleMidsets.Bing.Mark.expose`
+Unknown identifier `CircleMidsets.Bing.SeparatesCircles`

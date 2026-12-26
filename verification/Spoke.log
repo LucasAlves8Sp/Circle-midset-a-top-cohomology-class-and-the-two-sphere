@@ -1,0 +1,5 @@
+'CircleMidsets.bing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleMidsets.Bing.union_of_kline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleMidsets.Bing.Menger.arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleMidsets.Bing.sides_of_kline' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spoke test complete

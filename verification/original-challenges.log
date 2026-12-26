@@ -1,0 +1,11 @@
+baseline ACCEPTED 
+no exit record REJECTED FAIL missing or linked file /tmp/tmp3grpqbi8/package/verification/replay.status
+
+failed replay without status REJECTED FAIL missing or linked file /tmp/tmpgglwxd7t/package/verification/replay.status
+
+deleted source proof REJECTED FAIL source or toolchain inputs differ from the recorded run
+
+name changed, count fixed REJECTED FAIL theorem inventory changed
+
+extra hypothesis text REJECTED FAIL changed Bing type
+

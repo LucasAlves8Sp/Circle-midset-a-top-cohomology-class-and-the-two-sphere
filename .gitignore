@@ -1,0 +1,19 @@
+.lake/
+__pycache__/
+*.pyc
+*.olean
+*.olean.*
+*.ilean
+*.ndjson
+/lean/verification-local/
+/my-run/
+/local-comparison/
+
+# LaTeX build files
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.toc
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz

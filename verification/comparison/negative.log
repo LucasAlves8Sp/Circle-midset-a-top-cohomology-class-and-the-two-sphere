@@ -1,0 +1,6 @@
+Challenge.lean:16:8: warning: declaration uses `sorry`
+f04b1d6792a8c799b8d7a6d0ae9774a9fef548ed0db9b89b335268467c8f76f1  challenge.ndjson
+aeb5b6534e33abf9d6fb907e580b11b8e194ffa428df0578904c62919e6d0fc0  solution.ndjson
+WARNING: Sandbox disabled, this run is not trustworthy.
+error: Challenge and solution theorem statement do not match: 'CircleMidsetsChallenge.sphere_midset_conjecture'
+Comparator exit 1

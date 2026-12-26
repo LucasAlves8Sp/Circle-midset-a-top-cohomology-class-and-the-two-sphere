@@ -1,0 +1,90 @@
+# CI for the circle-midset formalization (Lean project in lean/). Layout and action pins follow the author's
+# repository Double-midset-conjecture-for-metric-continua.
+name: CI
+on:
+  push:
+    branches: [main, palomar]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: lean
+jobs:
+  build:
+    name: Build, saved records, package checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Package checks (no project code is run)
+        working-directory: .
+        run: |
+          python3 tools/preflight.py
+          python3 tools/dependency_review.py
+      - name: Saved records match these sources
+        run: |
+          python3 verify.py --from-log ../verification
+          python3 scripts/test_verifier.py ../verification
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: true
+          lake-package-directory: lean
+      - name: Build the statement, the solution and the import inventory
+        run: lake build CircleMidsets Challenge Solution +CircleMidsets.Deps
+      - name: Independent Mathlib-only specification
+        run: bash scripts/crosscheck.sh
+  comparator:
+    name: Comparator (sandboxed), all kernels, negative control
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+          lake-package-directory: lean
+      - name: Install bubblewrap for the sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Put the toolchain's own bin/ on PATH (Comparator looks up nanoda_bin there)
+        run: echo "$(lean --print-prefix)/bin" >> "$GITHUB_PATH"
+      - name: Comparator
+        run: lake comparator --config comparator.json
+      - name: Comparator with every kernel
+        run: lake comparator --paranoid --config comparator.json
+      - name: Negative control (an added hypothesis must be rejected)
+        run: bash ../tools/ci_negative_control.sh
+  verifier:
+    name: Full verifier with kernel replays
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+          lake-package-directory: lean
+      - name: Put the toolchain's own bin/ on PATH
+        run: echo "$(lean --print-prefix)/bin" >> "$GITHUB_PATH"
+      - name: Build from scratch, replay, test
+        run: python3 verify.py --output ../my-run
+      - name: Tampered copies of the new records must be rejected
+        run: python3 scripts/test_verifier.py ../my-run
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: verification-records
+          path: my-run/

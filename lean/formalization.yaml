@@ -1,0 +1,135 @@
+version: v0.4
+project:
+  name: "The circle-midset conjecture for compact metric spaces"
+  description: >-
+    For any fixed metric on a compact space with at least two points, suppose
+    the full set of points equidistant from each pair of distinct sites,
+    with its subspace topology, is homeomorphic to the unit circle.
+    Then the space is homeomorphic to the unit two-sphere. This is the
+    1977 question of Loveland. The proof derives connectedness and local
+    connectedness, constructs an ordered nerve cohomology model over the
+    two-element field, and obtains a homeomorphism by matching subdivisions.
+    The library also proves the Kline sphere characterization separately.
+    The selected comparison concerns the circle-midset theorem alone.
+  authors: ["Lucas Alves de Almeida"]
+  responsible_maintainers: ["Lucas Alves de Almeida"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GN, math.AT]
+  msc2020: ["54F15", "54F65", "54E35", "55N05", "57K20"]
+sources:
+  - title: "Circle midsets, a top cohomology class, and the two-sphere"
+    authors: ["Lucas Alves de Almeida"]
+    type: paper
+    relationship: formalizes
+    id: "https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/blob/main/paper/circle-midsets-two-sphere.pdf"
+    location: "Theorem A, Sections 2–9 and Appendices A–C"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: >-
+      Preprint of 23 December 2026, not peer reviewed. The paper and the
+      formalization were developed together. The proof addresses the
+      conjecture posed in the next source. No independent priority claim is made.
+  - title: "Metric spaces with connected midsets"
+    authors: ["L. D. Loveland"]
+    type: paper
+    relationship: background
+    id: "Houston Journal of Mathematics 3 (1977), no. 4, 495–501"
+    location: "Conjecture on p. 495 and Theorems 2.1, 2.3, 3.1 and 3.2"
+    note: >-
+      Source of the question and earlier conditional results. The Challenge
+      does not assume that a sphere is contained in X or that each circle
+      separates X.
+  - title: "Special metrics"
+    authors: ["Y. Hattori"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/math/0204130"
+    location: "Section 2, (n-1)-sphere Midset Conjecture and Theorem 8"
+    note: "Survey recording the conjecture for nondegenerate compact metric spaces and Loveland's conditional results."
+  - title: "Sphere recognition from spherical midsets: closed manifolds, finite polyhedra, and subcontinua of surfaces"
+    authors: ["Lucas Alves de Almeida"]
+    id: "https://hexagonmath.org/pdf/2612.02141v1"
+    type: paper
+    relationship: background
+    location: "Lemma 4.1 and Proposition 2.4"
+    note: "Supplies the point-set argument. Its restricted recognition results are not premises."
+  - title: "The Kline sphere characterization problem"
+    authors: ["R. H. Bing"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1090/S0002-9904-1946-08614-0"
+    note: "An alternative deduction uses this criterion. The selected solution uses direct subdivision."
+  - title: "Moore's theorem"
+    authors: ["V. Timorin"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/1001.5140"
+    location: "Proposition 2.7 and Theorem 4.2"
+    note: "Context for crosscuts and subdivision in the direct recognition proof."
+related_formalizations:
+  - id: "https://github.com/LucasAlves8Sp/Sphere-Recognition-from-Spherical-Midsets-Manifolds-Polyhedra-and-subcontinua-of-surfaces"
+    relationship: builds-on
+    note: >-
+      Reuses point-set definitions, connectedness, local connectedness and
+      classical arc results in CircleMidsets/Vendor. The import paths were
+      adjusted and the local connectedness corollary specialized.
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: >-
+        Proposed and revised arguments, including the sweep and exchange.
+        Implemented the cohomology model, direct recognition, carrier and
+        Kline proofs, additional lemmas, verification and packaging.
+    - method: agent
+      framework: "Anthropic Claude"
+      models: ["Claude Opus 5.5"]
+      tool_setup: >-
+        Initial Lean development based on the earlier project, manuscript
+        revision and adversarial review as recorded in the author's disclosure.
+    - method: agent
+      framework: "Anthropic Claude"
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Audit of 25-26 December 2026 and preparation of the public repository.
+        No Lean file was changed.
+  notes: >-
+    Lucas Alves de Almeida directed the research, requested formalization and
+    successive audits and supplied the earlier work. AI systems contributed
+    substantial mathematical arguments, code and exposition. See AI_DISCLOSURE.md
+    at the repository root.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex", "Anthropic Claude"]
+  notes: >-
+    AI-assisted technical review, Lean rebuilds, specification tests and
+    dependency checks. The sandboxed Comparator run, also with --paranoid,
+    passed on a build from source on 26 December 2026. Complete human review
+    is pending. The local comparison is distinct from Palomar's own verification and editorial process.
+status:
+  scope: >-
+    One compared theorem, CircleMidsetsChallenge.sphere_midset_conjecture.
+    Dimension two only. A fixed arbitrary metric is used throughout.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    The compared theorem assumes a compact metric space with at least two
+    points and does not assume connectedness. It therefore covers both the
+    form for nondegenerate compact metric spaces recorded in Hattori's survey
+    and the form for metric continua used in the author's earlier paper when
+    citing p. 495 of Loveland. The unit circle and sphere are metric spheres in real
+    Euclidean spaces. The ordered-to-oriented cochain comparison and the
+    Warsaw circle example in the paper are outside Lean and are
+    not used as assumptions. No generalization to higher dimensions is claimed.
+alignment:
+  CircleMidsetsChallenge.sphere_midset_conjecture:
+    source: "Loveland, p. 495. Theorem A in the accompanying paper."
+    proof: "Solution.lean applies CircleMidsets.unconditional in Bing/Round.lean."
+    limitations: >-
+      Nontriviality excludes empty and singleton spaces with vacuous pair
+      conditions. No assumption of connectedness, geodesicity, local charts
+      or continuous variation of the midsets is present. The sole deliberate
+      placeholder is in the independent Challenge.

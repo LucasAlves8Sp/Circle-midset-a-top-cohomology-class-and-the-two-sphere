@@ -1,0 +1,69 @@
+$ python3 ../external_check.py /tmp/tmp.xwc4vkZdFe/terms.ndjson
+leanexport c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954
+lean4lean baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97
+Export bytes 296256178 SHA256 f4fd7c134002ec9237278c64b7dcea8ed36f6cc6de77b1ddc49aaf50c028cb76
+{'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '11acb17ec6b07a8f9e9173e6845197929540936b', 'version': '4.35.0-rc2'}}
+Distinct project theorem names accounted for 1489 of 1489
+Exported theorem names including dependencies 30268
+Exported axioms ['Classical.choice', 'Quot.sound', 'propext']
+checked 39894 declarations
+PASS
+exit=0
+$ python3 ../export_inventory.py /tmp/tmp.xwc4vkZdFe/terms.ndjson
+SHA256 f4fd7c134002ec9237278c64b7dcea8ed36f6cc6de77b1ddc49aaf50c028cb76
+Records {'axiom': 3, 'ctors': 968, 'def': 8714, 'inductive': 881, 'opaque': 27, 'quot': 4, 'recs': 883, 'thm': 30268, 'types': 881}
+Nonaxiom declaration records counting inductive blocks once 39894
+Expanded declaration count including axioms, constructors and recursors 41748
+exit=0
+$ python3 ../check_adversarial.py /tmp/tmp.xwc4vkZdFe/terms.ndjson
+Changing only the proof value of CircleMidsets.bing from 5183302 to its type 5183294
+Original SHA256 f4fd7c134002ec9237278c64b7dcea8ed36f6cc6de77b1ddc49aaf50c028cb76
+lean4lean baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97
+Lean4Lean exit 1
+First line and final kernel message, omitting diagnostic backtraces
+PANIC at _private.Lean.Environment.0.Lean.EnvExtension.getStateImpl Lean.Environment:1376:4: invalid environment extension has been accessed
+uncaught exception: at CircleMidsets.bing: (kernel) declaration type mismatch, 'CircleMidsets.bing' has type
+  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+  Prop
+but it is expected to have type
+  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+  forall {X : Type.{u}} [inst._@.CircleMidsets.Bing.Characterization.3709605082._hygCtx._hyg.3 : MetricSpace.{u} X], CircleMidsets.BingCharacterization.{u} X inst._@.CircleMidsets.Bing.Characterization.3709605082._hygCtx._hyg.3
+Lean4Lean REJECTED invalid proof
+nanoda_bin 8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8
+Nanoda original exit 0
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 41748 declarations with no errors
+Nanoda mutated exit 101
+thread 'main' (20837) panicked at src/tc.rs:955:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Nanoda REJECTED invalid proof
+exit=0
+$ bash scripts/crosscheck.sh
+@[expose] def ExternalReview.Goal.{u} : Prop :=
+∀ (X : Type u) [inst : MetricSpace X] [CompactSpace X] [Nontrivial X],
+  (∀ (a b : X), a ≠ b → Nonempty ({ z // dist z a = dist z b } ≃ₜ ↑(Metric.sphere 0 1))) →
+    Nonempty (X ≃ₜ ↑(Metric.sphere 0 1))
+theorem ExternalReview.certified.{u} : Goal :=
+fun X [MetricSpace X] [CompactSpace X] [Nontrivial X] pairs => CircleMidsets.unconditional pairs
+'ExternalReview.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def ExternalReview.KlineGoal.{u} : Prop :=
+∀ (X : Type u) [inst : MetricSpace X] [CompactSpace X] [ConnectedSpace X] [LocallyConnectedSpace X] [Nontrivial X],
+  (∀ (a b : X), a ≠ b → IsConnected {a, b}ᶜ) →
+    (∀ (C : Set X), Nonempty (↑C ≃ₜ ↑(Metric.sphere 0 1)) → ¬IsPreconnected Cᶜ) → Nonempty (X ≃ₜ ↑(Metric.sphere 0 1))
+theorem ExternalReview.kline_certified.{u} : KlineGoal :=
+fun X [MetricSpace X] [compact : CompactSpace X] [con : ConnectedSpace X] [lc : LocallyConnectedSpace X]
+    [many : Nontrivial X] pairs sep =>
+  CircleMidsets.bing compact con lc many sep pairs
+'ExternalReview.kline_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ExternalReview.via_bing.{u} : Goal :=
+fun X [MetricSpace X] [compact : CompactSpace X] [many : Nontrivial X] pairs =>
+  CircleMidsets.Cech.sphere_of_bing CircleMidsets.bing compact many pairs
+'ExternalReview.via_bing' depends on axioms: [propext, Classical.choice, Quot.sound]
+separate specification passed
+exit=0

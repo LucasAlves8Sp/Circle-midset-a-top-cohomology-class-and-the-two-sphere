@@ -1,0 +1,18 @@
+'Referee.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.bing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.viaBing' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem CircleMidsets.recognize.{u} : ∀ {X : Type u} [inst : MetricSpace X] [CompactSpace X] [Nontrivial X],
+  CircleMidsets.Bing.Criteria X → Nonempty (X ≃ₜ ↑CircleMidsets.S2) :=
+fun {X} [MetricSpace X] [CompactSpace X] [Nontrivial X] c =>
+  let this := CircleMidsets.Bing.round_nontrivial;
+  CircleMidsets.Bing.uniformize c (CircleMidsets.Bing.criteria CircleMidsets.Bing.round)
+theorem CircleMidsets.Bing.kline.{u} : ∀ {X : Type u} [inst : MetricSpace X] [CompactSpace X] [ConnectedSpace X]
+  [LocallyConnectedSpace X] [Nontrivial X],
+  CircleMidsets.Bing.SeparatesCircles X → CircleMidsets.Bing.Pairs X → Nonempty (X ≃ₜ ↑CircleMidsets.S2) :=
+fun {X} [MetricSpace X] [CompactSpace X] [ConnectedSpace X] [LocallyConnectedSpace X] [Nontrivial X] sc p =>
+  CircleMidsets.recognize
+    { toCutLaws := CircleMidsets.Bing.cuts_of_kline sc p, con := inferInstance, lc := inferInstance, sep := sc }
+theorem CircleMidsets.bing.{u} : ∀ {X : Type u} [inst : MetricSpace X], CircleMidsets.BingCharacterization X :=
+fun {X} [MetricSpace X] cp con lc nt sc p => CircleMidsets.Bing.kline sc p

@@ -1,0 +1,1053 @@
+structure CircleMidsets.CohomologyOps.{u} (X : Type u) : Type (u + 1)
+number of parameters: 1
+fields:
+  CircleMidsets.CohomologyOps.H : ℕ → Set X → Set X → Type u
+  CircleMidsets.CohomologyOps.acg : (i : ℕ) → (Y P : Set X) → AddCommGroup (self.H i Y P)
+  CircleMidsets.CohomologyOps.mod : (i : ℕ) → (Y P : Set X) → Module F2 (self.H i Y P)
+  CircleMidsets.CohomologyOps.res : (i : ℕ) → {Y P Y' P' : Set X} → Y' ⊆ Y → P' ⊆ P → self.H i Y P →ₗ[F2] self.H i Y' P'
+  CircleMidsets.CohomologyOps.δ : (i : ℕ) → (Y : Set X) → {P R : Set X} → self.H i P R →ₗ[F2] self.H (i + 1) Y P
+constructor:
+  CircleMidsets.CohomologyOps.mk.{u} {X : Type u} (H : ℕ → Set X → Set X → Type u)
+    [acg : (i : ℕ) → (Y P : Set X) → AddCommGroup (H i Y P)] [mod : (i : ℕ) → (Y P : Set X) → Module F2 (H i Y P)]
+    (res : (i : ℕ) → {Y P Y' P' : Set X} → Y' ⊆ Y → P' ⊆ P → H i Y P →ₗ[F2] H i Y' P')
+    (δ : (i : ℕ) → (Y : Set X) → {P R : Set X} → H i P R →ₗ[F2] H (i + 1) Y P) : CohomologyOps X
+structure CircleMidsets.CohomologyData.{u} (X : Type u) [TopologicalSpace X] : Type (u + 1)
+number of parameters: 2
+parents:
+  CircleMidsets.CohomologyData.toCohomologyOps : CohomologyOps X
+fields:
+  CircleMidsets.CohomologyOps.H : ℕ → Set X → Set X → Type u
+  CircleMidsets.CohomologyOps.acg : (i : ℕ) → (Y P : Set X) → AddCommGroup (self.H i Y P)
+  CircleMidsets.CohomologyOps.mod : (i : ℕ) → (Y P : Set X) → Module F2 (self.H i Y P)
+  CircleMidsets.CohomologyOps.res : (i : ℕ) → {Y P Y' P' : Set X} → Y' ⊆ Y → P' ⊆ P → self.H i Y P →ₗ[F2] self.H i Y' P'
+  CircleMidsets.CohomologyOps.δ : (i : ℕ) → (Y : Set X) → {P R : Set X} → self.H i P R →ₗ[F2] self.H (i + 1) Y P
+  CircleMidsets.CohomologyData.res_id : ∀ (i : ℕ) (Y P : Set X), self.res i ⋯ ⋯ = LinearMap.id
+  CircleMidsets.CohomologyData.res_comp : ∀ (i : ℕ) {Y P Y' P' Y'' P'' : Set X} (h₁ : Y' ⊆ Y) (h₂ : P' ⊆ P)
+      (h₁' : Y'' ⊆ Y') (h₂' : P'' ⊆ P'), self.res i h₁' h₂' ∘ₗ self.res i h₁ h₂ = self.res i ⋯ ⋯
+  CircleMidsets.CohomologyData.les_zero : ∀ {Y P R : Set X},
+      P ⊆ Y → ∀ (hRP : R ⊆ P), IsClosed Y → IsClosed P → IsClosed R → Function.Injective ⇑(self.res 0 ⋯ hRP)
+  CircleMidsets.CohomologyData.les_exact₁ : ∀ (i : ℕ) {Y P R : Set X},
+      P ⊆ Y →
+        ∀ (hRP : R ⊆ P), IsClosed Y → IsClosed P → IsClosed R → Function.Exact ⇑(self.δ i Y) ⇑(self.res (i + 1) ⋯ hRP)
+  CircleMidsets.CohomologyData.les_exact₂ : ∀ (i : ℕ) {Y P R : Set X} (hPY : P ⊆ Y) (hRP : R ⊆ P),
+      IsClosed Y → IsClosed P → IsClosed R → Function.Exact ⇑(self.res i ⋯ hRP) ⇑(self.res i hPY ⋯)
+  CircleMidsets.CohomologyData.les_exact₃ : ∀ (i : ℕ) {Y P R : Set X} (hPY : P ⊆ Y),
+      R ⊆ P → IsClosed Y → IsClosed P → IsClosed R → Function.Exact ⇑(self.res i hPY ⋯) ⇑(self.δ i Y)
+  CircleMidsets.CohomologyData.δ_natural : ∀ (i : ℕ) {Y P R Y' P' R' : Set X} (hY : Y' ⊆ Y) (hP : P' ⊆ P) (hR : R' ⊆ R),
+      IsClosed Y →
+        IsClosed P →
+          IsClosed R →
+            IsClosed Y' →
+              IsClosed P' →
+                IsClosed R' →
+                  P ⊆ Y →
+                    R ⊆ P → P' ⊆ Y' → R' ⊆ P' → self.res (i + 1) hY hP ∘ₗ self.δ i Y = self.δ i Y' ∘ₗ self.res i hP hR
+  CircleMidsets.CohomologyData.excision : ∀ (i : ℕ) {Y Y₁ Y₂ P₁ : Set X} (h₁ : Y₁ ⊆ Y) (h₂ : P₁ ⊆ Y₂),
+      IsClosed Y₁ → IsClosed Y₂ → Y = Y₁ ∪ Y₂ → P₁ = Y₁ ∩ Y₂ → Function.Bijective ⇑(self.res i h₁ h₂)
+  CircleMidsets.CohomologyData.mv_zero : ∀ {Ym Yp P : Set X},
+      IsClosed Ym → IsClosed Yp → IsClosed P → P ⊆ Ym ∪ Yp → Function.Injective ⇑(self.mvRes 0 Ym Yp P)
+  CircleMidsets.CohomologyData.mv_exact₁ : ∀ (i : ℕ) {Ym Yp P : Set X},
+      IsClosed Ym →
+        IsClosed Yp → IsClosed P → P ⊆ Ym ∪ Yp → Function.Exact ⇑(self.mvΔ i Ym Yp P) ⇑(self.mvRes (i + 1) Ym Yp P)
+  CircleMidsets.CohomologyData.mv_exact₂ : ∀ (i : ℕ) {Ym Yp P : Set X},
+      IsClosed Ym →
+        IsClosed Yp → IsClosed P → P ⊆ Ym ∪ Yp → Function.Exact ⇑(self.mvRes i Ym Yp P) ⇑(self.mvDiff i Ym Yp P)
+  CircleMidsets.CohomologyData.mv_exact₃ : ∀ (i : ℕ) {Ym Yp P : Set X},
+      IsClosed Ym →
+        IsClosed Yp → IsClosed P → P ⊆ Ym ∪ Yp → Function.Exact ⇑(self.mvDiff i Ym Yp P) ⇑(self.mvΔ i Ym Yp P)
+  CircleMidsets.CohomologyData.cont_surj : ∀ (i : ℕ) {Y P : Set X} (𝓕 : Set (Set X × Set X)),
+      𝓕.Nonempty →
+        (∀ k ∈ 𝓕, IsClosed k.1 ∧ IsClosed k.2 ∧ k.2 ⊆ k.1) →
+          (∀ k ∈ 𝓕, ∀ l ∈ 𝓕, ∃ m ∈ 𝓕, m.1 ⊆ k.1 ∩ l.1 ∧ m.2 ⊆ k.2 ∩ l.2) →
+            ∀ (hY : ∀ k ∈ 𝓕, Y ⊆ k.1) (hP : ∀ k ∈ 𝓕, P ⊆ k.2),
+              ⋂ k ∈ 𝓕, k.1 ⊆ Y →
+                ⋂ k ∈ 𝓕, k.2 ⊆ P → ∀ (α : self.H i Y P), ∃ k, ∃ (hk : k ∈ 𝓕), ∃ β, (self.res i ⋯ ⋯) β = α
+  CircleMidsets.CohomologyData.cont_inj : ∀ (i : ℕ) {Y P : Set X} (𝓕 : Set (Set X × Set X)),
+      (∀ k ∈ 𝓕, IsClosed k.1 ∧ IsClosed k.2 ∧ k.2 ⊆ k.1) →
+        (∀ k ∈ 𝓕, ∀ l ∈ 𝓕, ∃ m ∈ 𝓕, m.1 ⊆ k.1 ∩ l.1 ∧ m.2 ⊆ k.2 ∩ l.2) →
+          ∀ (hY : ∀ k ∈ 𝓕, Y ⊆ k.1) (hP : ∀ k ∈ 𝓕, P ⊆ k.2),
+            ⋂ k ∈ 𝓕, k.1 ⊆ Y →
+              ⋂ k ∈ 𝓕, k.2 ⊆ P →
+                ∀ (k : Set X × Set X) (hk : k ∈ 𝓕) (β : self.H i k.1 k.2),
+                  (self.res i ⋯ ⋯) β = 0 →
+                    ∃ m, ∃ (_ : m ∈ 𝓕) (h₁ : m.1 ⊆ k.1) (h₂ : m.2 ⊆ k.2), (self.res i h₁ h₂) β = 0
+  CircleMidsets.CohomologyData.zeroEquiv : (Y : Set X) → IsClosed Y → self.H 0 Y ∅ ≃ₗ[F2] LocallyConstant (↑Y) F2
+  CircleMidsets.CohomologyData.zeroEquiv_natural : ∀ {Y Y' : Set X} (hY : IsClosed Y) (hY' : IsClosed Y') (h : Y' ⊆ Y)
+      (α : self.H 0 Y ∅),
+      (self.zeroEquiv Y' hY') ((self.res 0 h ⋯) α) =
+        LocallyConstant.comap { toFun := Set.inclusion h, continuous_toFun := ⋯ } ((self.zeroEquiv Y hY) α)
+  CircleMidsets.CohomologyData.point : ∀ (i : ℕ) (x : X), Subsingleton (self.H (i + 1) {x} ∅)
+constructor:
+  CircleMidsets.CohomologyData.mk.{u} {X : Type u} [TopologicalSpace X] (toCohomologyOps : CohomologyOps X)
+    (res_id : ∀ (i : ℕ) (Y P : Set X), toCohomologyOps.res i ⋯ ⋯ = LinearMap.id)
+    (res_comp :
+      ∀ (i : ℕ) {Y P Y' P' Y'' P'' : Set X} (h₁ : Y' ⊆ Y) (h₂ : P' ⊆ P) (h₁' : Y'' ⊆ Y') (h₂' : P'' ⊆ P'),
+        toCohomologyOps.res i h₁' h₂' ∘ₗ toCohomologyOps.res i h₁ h₂ = toCohomologyOps.res i ⋯ ⋯)
+    (les_zero :
+      ∀ {Y P R : Set X},
+        P ⊆ Y →
+          ∀ (hRP : R ⊆ P), IsClosed Y → IsClosed P → IsClosed R → Function.Injective ⇑(toCohomologyOps.res 0 ⋯ hRP))
+    (les_exact₁ :
+      ∀ (i : ℕ) {Y P R : Set X},
+        P ⊆ Y →
+          ∀ (hRP : R ⊆ P),
+            IsClosed Y →
+              IsClosed P → IsClosed R → Function.Exact ⇑(toCohomologyOps.δ i Y) ⇑(toCohomologyOps.res (i + 1) ⋯ hRP))
+    (les_exact₂ :
+      ∀ (i : ℕ) {Y P R : Set X} (hPY : P ⊆ Y) (hRP : R ⊆ P),
+        IsClosed Y →
+          IsClosed P → IsClosed R → Function.Exact ⇑(toCohomologyOps.res i ⋯ hRP) ⇑(toCohomologyOps.res i hPY ⋯))
+    (les_exact₃ :
+      ∀ (i : ℕ) {Y P R : Set X} (hPY : P ⊆ Y),
+        R ⊆ P →
+          IsClosed Y → IsClosed P → IsClosed R → Function.Exact ⇑(toCohomologyOps.res i hPY ⋯) ⇑(toCohomologyOps.δ i Y))
+    (δ_natural :
+      ∀ (i : ℕ) {Y P R Y' P' R' : Set X} (hY : Y' ⊆ Y) (hP : P' ⊆ P) (hR : R' ⊆ R),
+        IsClosed Y →
+          IsClosed P →
+            IsClosed R →
+              IsClosed Y' →
+                IsClosed P' →
+                  IsClosed R' →
+                    P ⊆ Y →
+                      R ⊆ P →
+                        P' ⊆ Y' →
+                          R' ⊆ P' →
+                            toCohomologyOps.res (i + 1) hY hP ∘ₗ toCohomologyOps.δ i Y =
+                              toCohomologyOps.δ i Y' ∘ₗ toCohomologyOps.res i hP hR)
+    (excision :
+      ∀ (i : ℕ) {Y Y₁ Y₂ P₁ : Set X} (h₁ : Y₁ ⊆ Y) (h₂ : P₁ ⊆ Y₂),
+        IsClosed Y₁ → IsClosed Y₂ → Y = Y₁ ∪ Y₂ → P₁ = Y₁ ∩ Y₂ → Function.Bijective ⇑(toCohomologyOps.res i h₁ h₂))
+    (mv_zero :
+      ∀ {Ym Yp P : Set X},
+        IsClosed Ym → IsClosed Yp → IsClosed P → P ⊆ Ym ∪ Yp → Function.Injective ⇑(toCohomologyOps.mvRes 0 Ym Yp P))
+    (mv_exact₁ :
+      ∀ (i : ℕ) {Ym Yp P : Set X},
+        IsClosed Ym →
+          IsClosed Yp →
+            IsClosed P →
+              P ⊆ Ym ∪ Yp → Function.Exact ⇑(toCohomologyOps.mvΔ i Ym Yp P) ⇑(toCohomologyOps.mvRes (i + 1) Ym Yp P))
+    (mv_exact₂ :
+      ∀ (i : ℕ) {Ym Yp P : Set X},
+        IsClosed Ym →
+          IsClosed Yp →
+            IsClosed P →
+              P ⊆ Ym ∪ Yp → Function.Exact ⇑(toCohomologyOps.mvRes i Ym Yp P) ⇑(toCohomologyOps.mvDiff i Ym Yp P))
+    (mv_exact₃ :
+      ∀ (i : ℕ) {Ym Yp P : Set X},
+        IsClosed Ym →
+          IsClosed Yp →
+            IsClosed P →
+              P ⊆ Ym ∪ Yp → Function.Exact ⇑(toCohomologyOps.mvDiff i Ym Yp P) ⇑(toCohomologyOps.mvΔ i Ym Yp P))
+    (cont_surj :
+      ∀ (i : ℕ) {Y P : Set X} (𝓕 : Set (Set X × Set X)),
+        𝓕.Nonempty →
+          (∀ k ∈ 𝓕, IsClosed k.1 ∧ IsClosed k.2 ∧ k.2 ⊆ k.1) →
+            (∀ k ∈ 𝓕, ∀ l ∈ 𝓕, ∃ m ∈ 𝓕, m.1 ⊆ k.1 ∩ l.1 ∧ m.2 ⊆ k.2 ∩ l.2) →
+              ∀ (hY : ∀ k ∈ 𝓕, Y ⊆ k.1) (hP : ∀ k ∈ 𝓕, P ⊆ k.2),
+                ⋂ k ∈ 𝓕, k.1 ⊆ Y →
+                  ⋂ k ∈ 𝓕, k.2 ⊆ P →
+                    ∀ (α : toCohomologyOps.H i Y P), ∃ k, ∃ (hk : k ∈ 𝓕), ∃ β, (toCohomologyOps.res i ⋯ ⋯) β = α)
+    (cont_inj :
+      ∀ (i : ℕ) {Y P : Set X} (𝓕 : Set (Set X × Set X)),
+        (∀ k ∈ 𝓕, IsClosed k.1 ∧ IsClosed k.2 ∧ k.2 ⊆ k.1) →
+          (∀ k ∈ 𝓕, ∀ l ∈ 𝓕, ∃ m ∈ 𝓕, m.1 ⊆ k.1 ∩ l.1 ∧ m.2 ⊆ k.2 ∩ l.2) →
+            ∀ (hY : ∀ k ∈ 𝓕, Y ⊆ k.1) (hP : ∀ k ∈ 𝓕, P ⊆ k.2),
+              ⋂ k ∈ 𝓕, k.1 ⊆ Y →
+                ⋂ k ∈ 𝓕, k.2 ⊆ P →
+                  ∀ (k : Set X × Set X) (hk : k ∈ 𝓕) (β : toCohomologyOps.H i k.1 k.2),
+                    (toCohomologyOps.res i ⋯ ⋯) β = 0 →
+                      ∃ m, ∃ (_ : m ∈ 𝓕) (h₁ : m.1 ⊆ k.1) (h₂ : m.2 ⊆ k.2), (toCohomologyOps.res i h₁ h₂) β = 0)
+    (zeroEquiv : (Y : Set X) → IsClosed Y → toCohomologyOps.H 0 Y ∅ ≃ₗ[F2] LocallyConstant (↑Y) F2)
+    (zeroEquiv_natural :
+      ∀ {Y Y' : Set X} (hY : IsClosed Y) (hY' : IsClosed Y') (h : Y' ⊆ Y) (α : toCohomologyOps.H 0 Y ∅),
+        (zeroEquiv Y' hY') ((toCohomologyOps.res 0 h ⋯) α) =
+          LocallyConstant.comap { toFun := Set.inclusion h, continuous_toFun := ⋯ } ((zeroEquiv Y hY) α))
+    (point : ∀ (i : ℕ) (x : X), Subsingleton (toCohomologyOps.H (i + 1) {x} ∅)) : CohomologyData X
+field notation resolution order:
+  CircleMidsets.CohomologyData, CircleMidsets.CohomologyOps
+def CircleMidsets.BingCharacterization.{u_1} : (X : Type u_1) → [MetricSpace X] → Prop :=
+fun X [MetricSpace X] =>
+  CompactSpace X →
+    ConnectedSpace X →
+      LocallyConnectedSpace X →
+        Nontrivial X →
+          (∀ (C : Set X), Nonempty (↑C ≃ₜ ↑(Metric.sphere 0 1)) → ¬IsPreconnected Cᶜ) →
+            (∀ (a b : X), a ≠ b → IsConnected {a, b}ᶜ) → Nonempty (X ≃ₜ ↑S2)
+def CircleMidsets.SeparatedByCircles.{u} : (X : Type u) → [MetricSpace X] → Prop :=
+fun X [MetricSpace X] => ∀ (C : Set X), Nonempty (↑C ≃ₜ ↑S1) → ¬IsPreconnected Cᶜ
+def CircleMidsets.TheoremA.{u} : (X : Type u) → [MetricSpace X] → Prop :=
+fun X [MetricSpace X] => CompactSpace X → Nontrivial X → HasSphericalMidsets X 2 → Nonempty (X ≃ₜ ↑S2)
+def CircleMidsets.TheoremB.{u} : {X : Type u} → [inst : MetricSpace X] → CohomologyData X → Prop :=
+fun {X} [MetricSpace X] H => CompactSpace X → Nontrivial X → HasSphericalMidsets X 2 → ∃ α, α ≠ 0
+def SphereMidsets.HasSphericalMidsets.{u_1} : (X : Type u_1) → [MetricSpace X] → ℕ → Prop :=
+fun X [MetricSpace X] n => ∀ (a b : X), a ≠ b → Nonempty (↑(midset a b) ≃ₜ ↑(Metric.sphere 0 1))
+def SphereMidsets.midset.{u_1} : {X : Type u_1} → [MetricSpace X] → X → X → Set X :=
+fun {X} [MetricSpace X] a b => {x | dist x a = dist x b}
+@[reducible] def CircleMidsets.S1 : Set (EuclideanSpace ℝ (Fin 2)) :=
+Metric.sphere 0 1
+@[reducible] def CircleMidsets.S2 : Set (EuclideanSpace ℝ (Fin 3)) :=
+Metric.sphere 0 1
+def CircleMidsets.CohomologyOps.mvΔ.{u} : {X : Type u} →
+  (C : CohomologyOps X) →
+    (i : ℕ) → (Ym Yp P : Set X) → C.H i (Ym ∩ Yp) (P ∩ (Ym ∩ Yp)) →ₗ[F2] C.H (i + 1) (Ym ∪ Yp) P :=
+fun {X} C i Ym Yp P => C.res (i + 1) ⋯ ⋯ ∘ₗ pinv (C.res (i + 1) ⋯ ⋯) ∘ₗ C.δ i Yp ∘ₗ pinv (C.res i ⋯ ⋯)
+def CircleMidsets.pinv.{u_1, u_2} : {M : Type u_1} →
+  {N : Type u_2} →
+    [inst : AddCommGroup M] →
+      [inst_1 : AddCommGroup N] → [inst_2 : Module F2 M] → [inst_3 : Module F2 N] → (M →ₗ[F2] N) → N →ₗ[F2] M :=
+fun {M} {N} [AddCommGroup M] [AddCommGroup N] [Module F2 M] [Module F2 N] f =>
+  if h : Function.Bijective ⇑f then ↑(LinearEquiv.ofBijective f h).symm else 0
+CircleMidsets.CohomologyData.line.{u} {X : Type u} [MetricSpace X] (H : CohomologyData X) (i : ℕ) (Y : Set X)
+  (cy : IsClosed Y) (emb : ∃ f, Continuous f ∧ Function.Injective f) : Subsingleton (H.H (i + 1) Y ∅)
+CircleMidsets.CohomologyData.circle.{u} {X : Type u} [MetricSpace X] (H : CohomologyData X) (K : Set X)
+  (ck : IsClosed K) (h : Nonempty (↑K ≃ₜ ↑S1)) : Nonempty (H.H 1 K ∅ ≃ₗ[F2] F2)
+CircleMidsets.CohomologyData.countable.{u} {X : Type u} [MetricSpace X] (H : CohomologyData X) [CompactSpace X] (n : ℕ)
+  (Y P : Set X) (cy : IsClosed Y) (cp : IsClosed P) (py : P ⊆ Y) : Countable (H.H n Y P)
+CircleMidsets.CohomologyData.countable_normalized.{u} {X : Type u} [MetricSpace X] (H : CohomologyData X)
+  [CompactSpace X] (n : ℕ) (Y P : Set X) : Countable (H.H n (closure Y) (closure P ∩ closure Y))
+CircleMidsets.CohomologyData.twocut.{u} {X : Type u} [TopologicalSpace X] (H : CohomologyData X) (i : ℕ)
+  {S S1m S1p S2m S2p : Set X} :
+  IsCover S S1m S1p (S1m ∩ S1p) →
+    IsCover S S2m S2p (S2m ∩ S2p) →
+      H.Δc (i + 1) S S1m S1p (S1m ∩ S1p) ∘ₗ
+          H.Δc i (S1m ∩ S1p) (S1m ∩ S1p ∩ S2m) (S1m ∩ S1p ∩ S2p) (S1m ∩ S1p ∩ (S2m ∩ S2p)) =
+        H.Δc (i + 1) S S2m S2p (S2m ∩ S2p) ∘ₗ
+          H.Δc i (S2m ∩ S2p) (S2m ∩ S2p ∩ S1m) (S2m ∩ S2p ∩ S1p) (S1m ∩ S1p ∩ (S2m ∩ S2p))
+CircleMidsets.CohomologyData.wallIso.{u} {X : Type u} [MetricSpace X] (H : CohomologyData X) [CompactSpace X]
+  (h : HasSphericalMidsets X 2) (hB : ∃ α, α ≠ 0) {t : X × X} (ht : t.1 ≠ t.2) :
+  Function.Bijective ⇑(H.mvΔ 1 (sideA t) (sideB t) ∅) ∧ IsF2 (H.H 2 Set.univ ∅)
+CircleMidsets.ku.{u} (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] : KuratowskiUlam X
+CircleMidsets.theoremB_of_interface.{u} {X : Type u} [MetricSpace X] (H : CohomologyData X) : TheoremB H
+CircleMidsets.reducedB.{u} {X : Type u} [MetricSpace X] (H : CohomologyData X) [CompactSpace X] [Nontrivial X]
+  (h : ∀ (a b : X), a ≠ b → Nonempty (↑{x | dist x a = dist x b} ≃ₜ ↑(Metric.sphere 0 1))) : ∃ α, α ≠ 0
+CircleMidsets.reducedSeparation.{u} {X : Type u} [MetricSpace X] (H : CohomologyData X) [CompactSpace X] [Nontrivial X]
+  (h : ∀ (a b : X), a ≠ b → Nonempty (↑{x | dist x a = dist x b} ≃ₜ ↑(Metric.sphere 0 1))) (C : Set X) :
+  Nonempty (↑C ≃ₜ ↑(Metric.sphere 0 1)) → ¬IsPreconnected Cᶜ
+CircleMidsets.reducedA.{u} {X : Type u} [MetricSpace X] (H : CohomologyData X) (hb : BingCharacterization X)
+  [CompactSpace X] [Nontrivial X]
+  (h : ∀ (a b : X), a ≠ b → Nonempty (↑{x | dist x a = dist x b} ≃ₜ ↑(Metric.sphere 0 1))) :
+  Nonempty (X ≃ₜ ↑(Metric.sphere 0 1))
+CircleMidsets.withBing.{u} {X : Type u} [MetricSpace X] (H : CohomologyData X) [CompactSpace X] [Nontrivial X]
+  (recognize :
+    ConnectedSpace X →
+      LocallyConnectedSpace X →
+        (∀ (C : Set X), Nonempty (↑C ≃ₜ ↑S1) → ¬IsPreconnected Cᶜ) →
+          (∀ (a b : X), a ≠ b → IsConnected {a, b}ᶜ) → Nonempty (X ≃ₜ ↑S2))
+  (h : ∀ (a b : X), a ≠ b → Nonempty (↑{x | dist x a = dist x b} ≃ₜ ↑(Metric.sphere 0 1))) :
+  Nonempty (X ≃ₜ ↑(Metric.sphere 0 1))
+CircleMidsets.theoremA_of_interface.{u} {X : Type u} [MetricSpace X] (H : CohomologyData X)
+  (hBing : BingCharacterization X) : TheoremA X
+def CircleMidsets.Cech.Nerve.{u} : {X : Type u} → [MetricSpace X] → {n : ℕ} → Set X → ℝ → (Fin n → X) → Prop :=
+fun {X} [MetricSpace X] {n} Y r t => ∃ x ∈ Y, ∀ (j : Fin n), x ∈ Metric.ball (t j) r
+def CircleMidsets.Cech.V.{u} : {X : Type u} → [MetricSpace X] → {n : ℕ} → Set X → Cech.C X n → Prop :=
+fun {X} [MetricSpace X] {n} Y f => 0 < n → Y ⊆ Cech.zone f
+def CircleMidsets.Cech.Z.{u} : {X : Type u} →
+  [MetricSpace X] → (i : ℕ) → Set X → Set X → Submodule F2 (Cech.C X (i + 1)) :=
+fun {X} [MetricSpace X] i Y P =>
+  { carrier := {f | Cech.V P f ∧ Cech.V Y ((Cech.d (i + 1)) f)}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def CircleMidsets.Cech.Null.{u} : {X : Type u} → [MetricSpace X] → {i : ℕ} → Set X → Set X → Cech.C X (i + 1) → Prop :=
+fun {X} [MetricSpace X] {i} Y P f => ∃ b, Cech.V P b ∧ Cech.V Y (f - (Cech.d i) b)
+@[reducible] def CircleMidsets.Cech.H.{u} : {X : Type u} → [MetricSpace X] → ℕ → Set X → Set X → Type u :=
+fun {X} [MetricSpace X] i Y P => ↥(Cech.Z i Y P) ⧸ Cech.boundaries i Y P
+@[reducible] def CircleMidsets.Cech.Stage.{u} : {X : Type u} → [MetricSpace X] → ℕ → Set X → Set X → ℝ → Type u :=
+fun {X} [MetricSpace X] i Y P r => ↥(Cech.cyclesAt i Y P r) ⧸ Cech.boundariesAt i Y P r
+def CircleMidsets.Cech.model.{u} : (X : Type u) → [inst : MetricSpace X] → [CompactSpace X] → CohomologyData X :=
+fun X [MetricSpace X] [CompactSpace X] =>
+  let __CohomologyOps := Cech.ops X;
+  { toCohomologyOps := __CohomologyOps, res_id := ⋯, res_comp := ⋯, les_zero := ⋯, les_exact₁ := ⋯, les_exact₂ := ⋯,
+    les_exact₃ := ⋯, δ_natural := ⋯, excision := ⋯, mv_zero := ⋯, mv_exact₁ := ⋯, mv_exact₂ := ⋯, mv_exact₃ := ⋯,
+    cont_surj := ⋯, cont_inj := ⋯, zeroEquiv := Cech.zeroEquiv, zeroEquiv_natural := ⋯, point := ⋯ }
+CircleMidsets.Cech.mv_formula.{u} {X : Type u} [MetricSpace X] {i : ℕ} {P A B : Set X} (ca : IsClosed A)
+  (cb : IsClosed B) (cp : IsClosed P) (p : P ⊆ A ∪ B) {t : Cech.C X (i + 1)} (h : Cech.V (P ∩ B) t)
+  (e : Cech.V (A ∩ B) ((Cech.d (i + 1)) t)) {w : Cech.C X (i + 2)} (hw : w ∈ Cech.Z (i + 1) (A ∪ B) (A ∪ P))
+  (ew : Cech.V B ((Cech.d (i + 1)) t - w)) : ((Cech.ops X).mvΔ i A B P) (Cech.cl ⋯) = Cech.cl ⋯
+CircleMidsets.Cech.directLimit.{u, v} {X : Type u} [MetricSpace X] {i : ℕ} {Y P : Set X} (cy : IsCompact Y)
+  (cp : IsCompact P) {M : Type v} [AddCommGroup M] [Module F2 M] (L : (r : ℝ) → 0 < r → Cech.Stage i Y P r →ₗ[F2] M)
+  (compat :
+    ∀ {r s : ℝ} (hr : 0 < r) (hs : 0 < s) (e : s ≤ r) (z : Cech.Stage i Y P r),
+      (L s hs) ((Cech.shrink i Y P e) z) = (L r hr) z) :
+  ∃! u, ∀ (r : ℝ) (hr : 0 < r) (z : Cech.Stage i Y P r), u ((Cech.toH i Y P hr) z) = (L r hr) z
+CircleMidsets.Cech.pull_id.{u} {X : Type u} [MetricSpace X] (i : ℕ) (P : Set X) : Cech.pull i ⋯ ⋯ = LinearMap.id
+CircleMidsets.Cech.pull_comp.{u, v, w} {X : Type u} {Y : Type v} {W : Type w} [MetricSpace X] [MetricSpace Y]
+  [MetricSpace W] {P : Set X} {Q : Set Y} {T : Set W} {φ : X → Y} {ψ : Y → W} (i : ℕ) (c : Continuous φ)
+  (b : Set.MapsTo φ P Q) (c' : Continuous ψ) (b' : Set.MapsTo ψ Q T) :
+  Cech.pull i c b ∘ₗ Cech.pull i c' b' = Cech.pull i ⋯ ⋯
+CircleMidsets.Cech.induced_inclusion.{u} {X : Type u} [MetricSpace X] {A P : Set X} (i : ℕ) {D R : Set X} (a : A ⊆ D)
+  (b : P ⊆ R) (p : P ⊆ A) : Cech.induced i ⋯ ⋯ p ⋯ = Cech.res i a b
+CircleMidsets.Cech.prism_eq.{u, v} {X : Type u} {Y : Type v} (φ ψ : X → Y) (n : ℕ) (f : Cech.C Y (n + 1)) :
+  (Cech.pre (n + 1) ψ) f - (Cech.pre (n + 1) φ) f - (Cech.d n) (Cech.prism φ ψ n f) =
+    Cech.prism φ ψ (n + 1) ((Cech.d (n + 1)) f)
+CircleMidsets.Cech.intrinsic_bijective.{u} {X : Type u} [MetricSpace X] {A P : Set X} (i : ℕ) (ca : IsCompact A)
+  (p : P ⊆ A) : Function.Bijective ⇑(Cech.intrinsic i A P)
+CircleMidsets.Cech.ambientEquiv.{u} {X : Type u} [MetricSpace X] {A P : Set X} (i : ℕ) (ca : IsCompact A) (p : P ⊆ A) :
+  Cech.H i A P ≃ₗ[F2] Cech.PairH i (Subtype.val ⁻¹' P)
+CircleMidsets.Cech.traces_cofinal.{u, u_1} {X : Type u} [MetricSpace X] {Y : Set X} {ι : Type u_1} (cy : IsCompact Y)
+  (U : ι → Set ↑Y) (ho : ∀ (j : ι), IsOpen (U j)) (cover : ∀ (x : ↑Y), ∃ j, x ∈ U j) :
+  ∃ r, 0 < r ∧ ∀ (a : X), (∃ x, ↑x ∈ Metric.ball a r) → ∃ j, ∀ (y : ↑Y), ↑y ∈ Metric.ball a r → y ∈ U j
+CircleMidsets.Cech.total_representative.{u} {X : Type u} [MetricSpace X] {Y P : Set X} {n : ℕ} (r : ℝ) (py : P ⊆ Y)
+  (f : { t // Cech.Nerve Y r t } → F2) (relative : ∀ (t : { t // Cech.Nerve Y r t }), Cech.Nerve P r ↑t → f t = 0) :
+  ∃ g, Cech.On P r g ∧ ∀ (t : Fin n → X) (h : Cech.Nerve Y r t), g t = f ⟨t, h⟩
+CircleMidsets.Cech.nonvanishing.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X]
+  (h : ∀ (a b : X), a ≠ b → Nonempty (↑{x | dist x a = dist x b} ≃ₜ ↑(Metric.sphere 0 1))) : ∃ α, α ≠ 0
+CircleMidsets.Cech.separation.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X]
+  (h : ∀ (a b : X), a ≠ b → Nonempty (↑{x | dist x a = dist x b} ≃ₜ ↑(Metric.sphere 0 1))) (C : Set X) :
+  Nonempty (↑C ≃ₜ ↑(Metric.sphere 0 1)) → ¬IsPreconnected Cᶜ
+CircleMidsets.Cech.bing_premises.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X]
+  (h : ∀ (a b : X), a ≠ b → Nonempty (↑{x | dist x a = dist x b} ≃ₜ ↑(Metric.sphere 0 1))) :
+  ConnectedSpace X ∧
+    LocallyConnectedSpace X ∧
+      (∀ (C : Set X), Nonempty (↑C ≃ₜ ↑(Metric.sphere 0 1)) → ¬IsPreconnected Cᶜ) ∧
+        ∀ (a b : X), a ≠ b → IsConnected {a, b}ᶜ
+CircleMidsets.Cech.sphere_of_bing.{u} {X : Type u} [MetricSpace X] (hb : BingCharacterization X) : TheoremA X
+CircleMidsets.Cech.circle_midset_sphere.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X]
+  (recognize :
+    ConnectedSpace X →
+      LocallyConnectedSpace X →
+        (∀ (C : Set X), Nonempty (↑C ≃ₜ ↑(Metric.sphere 0 1)) → ¬IsPreconnected Cᶜ) →
+          (∀ (a b : X), a ≠ b → IsConnected {a, b}ᶜ) → Nonempty (X ≃ₜ ↑(Metric.sphere 0 1)))
+  (h : ∀ (a b : X), a ≠ b → Nonempty (↑{x | dist x a = dist x b} ≃ₜ ↑(Metric.sphere 0 1))) :
+  Nonempty (X ≃ₜ ↑(Metric.sphere 0 1))
+CircleMidsets.Bing.difference.{u} {X : Type u} [MetricSpace X] {U K : Set X} {x y : X} (H : CohomologyData X)
+  [CompactSpace X] [Nontrivial X] [LocallyConnectedSpace X] (m : HasSphericalMidsets X 2) (t : H.H 2 Set.univ ∅)
+  (nt : t ≠ 0) (hu : IsOpen U) (cu : IsConnected U) (hk : IsClosed K) (hx : x ∈ U \ K) (hy : y ∈ U \ K) :
+  ∃ a, (H.δ 1 Set.univ) a = Bing.mark H m t ⋯ hx - Bing.mark H m t ⋯ hy
+CircleMidsets.Bing.two_choices.{u} {X : Type u} [MetricSpace X] {U K : Set X} {x y z : X} (H : CohomologyData X)
+  [CompactSpace X] [Nontrivial X] [LocallyConnectedSpace X] (m : HasSphericalMidsets X 2) (hu : IsOpen U)
+  (cu : IsConnected U) (hk : IsClosed K) (f : IsF2 (H.H 1 K (K \ (K ∩ U)))) (hx : x ∈ U \ K) (hy : y ∈ U \ K)
+  (hz : z ∈ U \ K) (sep : y ∉ connectedComponentIn (U \ K) x) :
+  z ∈ connectedComponentIn (U \ K) x ∨ z ∈ connectedComponentIn (U \ K) y
+CircleMidsets.Bing.jordan.{u} {X : Type u} [MetricSpace X] {K : Set X} (m : Bing.Criteria X) (φ : ↑K ≃ₜ ↑S1) :
+  ∃ D E, Bing.Jordan K D E
+CircleMidsets.Bing.Jordan.local_both.{u} {X : Type u} [MetricSpace X] {K D E U : Set X} {p : X} (m : Bing.Criteria X)
+  (j : Bing.Jordan K D E) (hp : p ∈ K) (ou : IsOpen U) (pu : p ∈ U) :
+  ∃ V ⊆ U, IsOpen V ∧ p ∈ V ∧ IsConnected V ∧ IsConnected (K ∩ V) ∧ IsConnected (D ∩ V) ∧ IsConnected (E ∩ V)
+CircleMidsets.Bing.Tile.split.{u} {X : Type u} [MetricSpace X] {K D A B W : Set X} {p q : X} (m : Bing.Criteria X)
+  (t : Bing.Tile K D) (a : Bing.Arm p q A) (b : Bing.Arm p q B) (cov : A ∪ B = K) (i : A ∩ B = {p, q})
+  (w : Bing.Chord D p q W) : ∃ L R, Bing.Split K D A B W L R
+CircleMidsets.Bing.single.{u} {X : Type u} [MetricSpace X] {K D C : Set X} {x y : X} (m : Bing.Criteria X)
+  (t : Bing.Tile K D) (φ : ↑C ≃ₜ ↑S1) (two : (C \ D).Nontrivial) (hx : x ∈ D \ C) (hy : y ∈ D \ C)
+  (sep : y ∉ connectedComponentIn (D \ C) x) :
+  ∃ p q A B W L R,
+    Bing.Arm p q A ∧
+      Bing.Arm p q B ∧ A ∩ B = {p, q} ∧ Bing.Chord D p q W ∧ Bing.Split K D A B W L R ∧ W ⊆ C ∧ x ∈ L ∧ y ∈ R
+CircleMidsets.Bing.mesh.{u} {X : Type u} [MetricSpace X] {K D : Set X} [CompactSpace X] (m : Bing.Criteria X)
+  {P : Set X → Set X → Prop} (stable : Bing.Stable P) {ε : ℝ} (pos : 0 < ε)
+  (done : ∀ (K D : Set X), Bing.Tile K D → Bing.Small ε D → P K D) (t : Bing.Tile K D) : P K D
+CircleMidsets.Bing.Tight.join.{u, v} {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y] {A B : Set X}
+  {H T : Set (X × Y)} {U V : Set Y} {F G S : Set (X × Y)} {ε : ℝ} [CompactSpace X] [CompactSpace Y]
+  (g : Bing.Glue A B U V H F G) (a : Bing.Stage A U F T) (b : Bing.Stage B V G S) (h : Bing.Tight ε F T)
+  (k : Bing.Tight ε G S) : Bing.Tight ε H (T ∪ S)
+CircleMidsets.Bing.Stage.limit.{u, v} {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y] {A : Set X} {J : Set Y}
+  {H T : Set (X × Y)} [CompactSpace X] [CompactSpace Y] (m : Bing.Criteria X) (n : Bing.Criteria Y)
+  (s : Bing.Stage A J H T) : ∃ S ⊆ T, Bing.Match A J S ∧ H ⊆ S
+CircleMidsets.Bing.uniformize.{u, v} {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y] [CompactSpace X]
+  [CompactSpace Y] [Nontrivial X] [Nontrivial Y] (m : Bing.Criteria X) (n : Bing.Criteria Y) : Nonempty (X ≃ₜ Y)
+CircleMidsets.Bing.round : HasSphericalMidsets (↑S2) 2
+CircleMidsets.theoremA.{u} (X : Type u) [MetricSpace X] : TheoremA X
+CircleMidsets.unconditional.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X]
+  (h : ∀ (a b : X), a ≠ b → Nonempty (↑{x | dist x a = dist x b} ≃ₜ ↑(Metric.sphere 0 1))) :
+  Nonempty (X ≃ₜ ↑(Metric.sphere 0 1))
+structure CircleMidsets.Bing.CutLaws.{u} (X : Type u) [MetricSpace X] : Prop
+number of parameters: 2
+fields:
+  CircleMidsets.Bing.CutLaws.line : ∀ {D F : Set X},
+      IsOpen D →
+        IsConnected D →
+          IsClosed F →
+            (∃ f, Continuous f ∧ Function.Injective f) → (F \ D).Subsingleton → (D \ F).Nonempty → IsConnected (D \ F)
+  CircleMidsets.Bing.CutLaws.two : ∀ {U K : Set X} {x y z : X},
+      IsOpen U →
+        IsConnected U →
+          IsClosed K →
+            ∀ (a : ↑K ≃ₜ ↑S1),
+              IsConnected (K ∩ U) →
+                x ∈ U \ K →
+                  y ∈ U \ K →
+                    z ∈ U \ K →
+                      y ∉ connectedComponentIn (U \ K) x →
+                        z ∈ connectedComponentIn (U \ K) x ∨ z ∈ connectedComponentIn (U \ K) y
+constructor:
+  CircleMidsets.Bing.CutLaws.mk.{u} {X : Type u} [MetricSpace X]
+    (line :
+      ∀ {D F : Set X},
+        IsOpen D →
+          IsConnected D →
+            IsClosed F →
+              (∃ f, Continuous f ∧ Function.Injective f) →
+                (F \ D).Subsingleton → (D \ F).Nonempty → IsConnected (D \ F))
+    (two :
+      ∀ {U K : Set X} {x y z : X},
+        IsOpen U →
+          IsConnected U →
+            IsClosed K →
+              ∀ (a : ↑K ≃ₜ ↑S1),
+                IsConnected (K ∩ U) →
+                  x ∈ U \ K →
+                    y ∈ U \ K →
+                      z ∈ U \ K →
+                        y ∉ connectedComponentIn (U \ K) x →
+                          z ∈ connectedComponentIn (U \ K) x ∨ z ∈ connectedComponentIn (U \ K) y) :
+    Bing.CutLaws X
+structure CircleMidsets.Bing.Criteria.{u} (X : Type u) [MetricSpace X] : Prop
+number of parameters: 2
+parents:
+  CircleMidsets.Bing.Criteria.toCutLaws : Bing.CutLaws X
+fields:
+  CircleMidsets.Bing.CutLaws.line : ∀ {D F : Set X},
+      IsOpen D →
+        IsConnected D →
+          IsClosed F →
+            (∃ f, Continuous f ∧ Function.Injective f) → (F \ D).Subsingleton → (D \ F).Nonempty → IsConnected (D \ F)
+  CircleMidsets.Bing.CutLaws.two : ∀ {U K : Set X} {x y z : X},
+      IsOpen U →
+        IsConnected U →
+          IsClosed K →
+            ∀ (a : ↑K ≃ₜ ↑S1),
+              IsConnected (K ∩ U) →
+                x ∈ U \ K →
+                  y ∈ U \ K →
+                    z ∈ U \ K →
+                      y ∉ connectedComponentIn (U \ K) x →
+                        z ∈ connectedComponentIn (U \ K) x ∨ z ∈ connectedComponentIn (U \ K) y
+  CircleMidsets.Bing.Criteria.con : ConnectedSpace X
+  CircleMidsets.Bing.Criteria.lc : LocallyConnectedSpace X
+  CircleMidsets.Bing.Criteria.sep : ∀ (K : Set X), Nonempty (↑K ≃ₜ ↑S1) → ¬IsPreconnected Kᶜ
+constructor:
+  CircleMidsets.Bing.Criteria.mk.{u} {X : Type u} [MetricSpace X] (toCutLaws : Bing.CutLaws X) (con : ConnectedSpace X)
+    (lc : LocallyConnectedSpace X) (sep : ∀ (K : Set X), Nonempty (↑K ≃ₜ ↑S1) → ¬IsPreconnected Kᶜ) : Bing.Criteria X
+field notation resolution order:
+  CircleMidsets.Bing.Criteria, CircleMidsets.Bing.CutLaws
+CircleMidsets.Bing.criteria.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X]
+  (m : HasSphericalMidsets X 2) : Bing.Criteria X
+CircleMidsets.Bing.Criteria.test.{u} {X : Type u} [MetricSpace X] [CompactSpace X] (m : Bing.Criteria X) (x y : X)
+  (ne : x ≠ y) : ∃ f r, Continuous f ∧ 0 < r ∧ f x < -r ∧ r < f y ∧ Nonempty (↑{z | f z = 0} ≃ₜ ↑S1)
+CircleMidsets.Bing.extend.{u, v} {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y] {K D : Set X} {J E : Set Y}
+  [CompactSpace X] [CompactSpace Y] (m : Bing.Criteria X) (n : Bing.Criteria Y) (d : Bing.Tile K D) (e : Bing.Tile J E)
+  (h : ↑K ≃ₜ ↑J) : ∃ f, ∀ (x : ↑K), ↑(f ⟨↑x, ⋯⟩) = ↑(h x)
+CircleMidsets.recognize.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X] (c : Bing.Criteria X) :
+  Nonempty (X ≃ₜ ↑S2)
+CircleMidsets.bing_of_cut_laws.{u} {X : Type u} [MetricSpace X] (laws : Bing.CutLaws X) : BingCharacterization X
+CircleMidsets.Bing.tiny_linear.{u} {X : Type u} [MetricSpace X] {A : Set X} (h : A.Subsingleton) : Bing.LinearSet A
+CircleMidsets.Bing.tiny_pre.{u} {X : Type u} [MetricSpace X] {A : Set X} (h : A.Subsingleton) : IsPreconnected A
+CircleMidsets.Bing.pair_puncture.{u} {X : Type u} [MetricSpace X] {F : Set X} {x y : X} [ConnectedSpace X]
+  (p : Bing.Pairs X) (h : F.Subsingleton) (hx : x ∈ Fᶜ) (hy : y ∈ Fᶜ) : y ∈ connectedComponentIn Fᶜ x
+CircleMidsets.Bing.minimal_separator.{u} {X : Type u} [MetricSpace X] {F : Set X} {x y : X} [CompactSpace X]
+  [LocallyConnectedSpace X] (cf : IsClosed F) (hx : x ∈ Fᶜ) (hy : y ∈ Fᶜ) (bad : y ∉ connectedComponentIn Fᶜ x) :
+  ∃ M ⊆ F, IsClosed M ∧ y ∉ connectedComponentIn Mᶜ x ∧ ∀ T ⊆ M, IsClosed T → ¬M ⊆ T → y ∈ connectedComponentIn Tᶜ x
+CircleMidsets.Bing.split_line.{u} {X : Type u} [MetricSpace X] {F : Set X} (cf : IsClosed F) (lf : Bing.LinearSet F)
+  (nt : ¬F.Subsingleton) : ∃ A B, IsClosed A ∧ IsClosed B ∧ A ∪ B = F ∧ ¬F ⊆ A ∧ ¬F ⊆ B ∧ (A ∩ B).Subsingleton
+CircleMidsets.Bing.global_line.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [LocallyConnectedSpace X]
+  [ConnectedSpace X] (p : Bing.Pairs X) (j : Bing.UnionLaw X) : Bing.NoLinearCut X
+CircleMidsets.Bing.localize.{u} {X : Type u} [MetricSpace X] {F U : Set X} {x y : X} (j : Bing.UnionLaw X)
+  (o : IsOpen U) (c : IsConnected U) (cf : IsClosed F) (pre : IsPreconnected (F \ U)) (lin : Bing.LinearSet (F \ U))
+  (hx : x ∈ U \ F) (hy : y ∈ U \ F) (join : y ∈ connectedComponentIn Fᶜ x) : y ∈ connectedComponentIn (U \ F) x
+CircleMidsets.Bing.local_line.{u} {X : Type u} [MetricSpace X] {D F : Set X} [CompactSpace X] [LocallyConnectedSpace X]
+  [ConnectedSpace X] (p : Bing.Pairs X) (j : Bing.UnionLaw X) (o : IsOpen D) (c : IsConnected D) (cf : IsClosed F)
+  (lin : Bing.LinearSet F) (tiny : (F \ D).Subsingleton) (ne : (D \ F).Nonempty) : IsConnected (D \ F)
+CircleMidsets.Bing.port_in.{u} {X : Type u} [MetricSpace X] {K U : Set X} {x : X} (φ : ↑K ≃ₜ ↑S1) (hx : x ∈ K)
+  (o : IsOpen U) (hu : x ∈ U) : ∃ A ⊆ U, Bing.Port K A
+CircleMidsets.Bing.two_ports.{u} {X : Type u} [MetricSpace X] {K : Set X} (φ : ↑K ≃ₜ ↑S1) :
+  ∃ A B, Bing.Port K A ∧ Bing.Port K B ∧ Disjoint A B
+CircleMidsets.Bing.Arm.joined.{u} {X : Type u} [MetricSpace X] {A : Set X} {p q : X} (a : Bing.Arm p q A) :
+  JoinedIn A p q
+CircleMidsets.Bing.Port.land.{u} {X : Type u} [MetricSpace X] {A K : Set X} {x : X} [CompactSpace X]
+  [LocallyConnectedSpace X] (a : Bing.Port K A) (cl : IsClosed K) (hx : x ∈ Kᶜ)
+  (full : K ⊆ closure (connectedComponentIn Kᶜ x)) : ∃ p ∈ A, JoinedIn (insert p (connectedComponentIn Kᶜ x)) p x
+CircleMidsets.Bing.port_chord.{u} {X : Type u} [MetricSpace X] {A B K : Set X} {x : X} [CompactSpace X]
+  [LocallyConnectedSpace X] (a : Bing.Port K A) (b : Bing.Port K B) (d : Disjoint A B) (cl : IsClosed K) (hx : x ∈ Kᶜ)
+  (full : K ⊆ closure (connectedComponentIn Kᶜ x)) :
+  ∃ f,
+    Topology.IsEmbedding f ∧ f 0 ∈ A ∧ f 1 ∈ B ∧ ∀ (t : ↑unitInterval), t ≠ 0 → t ≠ 1 → f t ∈ connectedComponentIn Kᶜ x
+CircleMidsets.Bing.chord_fork.{u} {X : Type u} [MetricSpace X] {A B U : Set X} {f : ↑unitInterval → X}
+  (e : Topology.IsEmbedding f) (a : f 0 ∈ A) (b : f 1 ∈ B) (s : ∀ (t : ↑unitInterval), t ≠ 0 → t ≠ 1 → f t ∈ U) :
+  ∃ L R x, Bing.Fork U A B L R x
+CircleMidsets.Bing.across.{u} {X : Type u} [MetricSpace X] {A K : Set X} {x y : X} {L R : Set X} (a : Bing.Port K A)
+  (n : x ≠ y) (l : ∃ p ∈ A, JoinedIn (A ∪ L) x p) (r : ∃ q ∈ A, JoinedIn (A ∪ R) y q) : ∃ H ⊆ A ∪ L ∪ R, Bing.Arm x y H
+CircleMidsets.Bing.fork_circle.{u} {X : Type u} [MetricSpace X] {A B K U V : Set X} {x y : X} {L R L' R' : Set X}
+  (a : Bing.Port K A) (b : Bing.Port K B) (d : Disjoint A B) (u : U ⊆ Kᶜ) (v : V ⊆ Kᶜ) (uv : Disjoint U V)
+  (l : Bing.Fork U A B L R x) (r : Bing.Fork V A B L' R' y) : ∃ C ⊆ K ∪ U ∪ V, Nonempty (↑C ≃ₜ ↑S1) ∧ x ∈ C ∧ y ∈ C
+CircleMidsets.Bing.bridge_circle.{u} {X : Type u} [MetricSpace X] {K : Set X} {x y : X} [CompactSpace X]
+  [LocallyConnectedSpace X] (φ : ↑K ≃ₜ ↑S1) (cl : IsClosed K) (hx : x ∈ Kᶜ) (hy : y ∈ Kᶜ)
+  (sep : y ∉ connectedComponentIn Kᶜ x) (fx : K ⊆ closure (connectedComponentIn Kᶜ x))
+  (fy : K ⊆ closure (connectedComponentIn Kᶜ y)) :
+  ∃ C ⊆ K ∪ connectedComponentIn Kᶜ x ∪ connectedComponentIn Kᶜ y,
+    Nonempty (↑C ≃ₜ ↑S1) ∧ (C ∩ connectedComponentIn Kᶜ x).Nonempty ∧ (C ∩ connectedComponentIn Kᶜ y).Nonempty
+CircleMidsets.Bing.common_boundary.{u} {X : Type u} [MetricSpace X] {K : Set X} {x y : X} [LocallyConnectedSpace X]
+  (l : Bing.NoLinearCut X) (φ : ↑K ≃ₜ ↑S1) (hk : IsClosed K) (hx : x ∈ Kᶜ) (hy : y ∈ Kᶜ)
+  (sep : y ∉ connectedComponentIn Kᶜ x) : K ⊆ closure (connectedComponentIn Kᶜ x)
+CircleMidsets.Bing.open_meets.{u} {X : Type u} [MetricSpace X] {D C : Set X} (o : IsOpen C)
+  (h : (C ∩ closure D).Nonempty) : (C ∩ D).Nonempty
+CircleMidsets.Bing.touch_third.{u} {X : Type u} [MetricSpace X] {K W : Set X} {x y : X} {C : Set X} (oc : IsOpen C)
+  (cc : IsConnected C) (sep : y ∉ connectedComponentIn Kᶜ x) (a : (C ∩ connectedComponentIn Kᶜ x).Nonempty)
+  (b : (C ∩ connectedComponentIn Kᶜ y).Nonempty) (w : K ⊆ closure W) : (C ∩ W).Nonempty
+CircleMidsets.Bing.no_third.{u} {X : Type u} [MetricSpace X] {K W : Set X} {x y : X} [LocallyConnectedSpace X]
+  {C : Set X} (l : Bing.NoLinearCut X) (sc : Bing.SeparatesCircles X) (cl : IsClosed K)
+  (sep : y ∉ connectedComponentIn Kᶜ x) (φ : ↑C ≃ₜ ↑S1) (a : (C ∩ connectedComponentIn Kᶜ x).Nonempty)
+  (b : (C ∩ connectedComponentIn Kᶜ y).Nonempty) (w : K ⊆ closure W) (cw : IsPreconnected W) (s : W ⊆ Cᶜ) : False
+CircleMidsets.Bing.global_two.{u} {X : Type u} [MetricSpace X] {K : Set X} {x y z : X} [LocallyConnectedSpace X]
+  [CompactSpace X] (l : Bing.NoLinearCut X) (sc : Bing.SeparatesCircles X) (φ : ↑K ≃ₜ ↑S1) (hx : x ∈ Kᶜ) (hy : y ∈ Kᶜ)
+  (hz : z ∈ Kᶜ) (n : y ∉ connectedComponentIn Kᶜ x) : z ∈ connectedComponentIn Kᶜ x ∨ z ∈ connectedComponentIn Kᶜ y
+CircleMidsets.Bing.trace_linear.{u} {X : Type u} [MetricSpace X] {K U : Set X} [CompactSpace X] (hk : IsClosed K)
+  (φ : ↑K ≃ₜ ↑S1) (o : IsOpen U) (c : IsConnected (K ∩ U)) : IsPreconnected (K \ U) ∧ Bing.LinearSet (K \ U)
+CircleMidsets.Bing.local_two.{u} {X : Type u} [MetricSpace X] {K U : Set X} {x y z : X} [LocallyConnectedSpace X]
+  [CompactSpace X] (l : Bing.NoLinearCut X) (sc : Bing.SeparatesCircles X) (j : Bing.UnionLaw X) (o : IsOpen U)
+  (c : IsConnected U) (hk : IsClosed K) (φ : ↑K ≃ₜ ↑S1) (tr : IsConnected (K ∩ U)) (hx : x ∈ U \ K) (hy : y ∈ U \ K)
+  (hz : z ∈ U \ K) (n : y ∉ connectedComponentIn (U \ K) x) :
+  z ∈ connectedComponentIn (U \ K) x ∨ z ∈ connectedComponentIn (U \ K) y
+CircleMidsets.Bing.cutLaws_of_union.{u} {X : Type u} [MetricSpace X] [LocallyConnectedSpace X] [CompactSpace X]
+  [ConnectedSpace X] (p : Bing.Pairs X) (sc : Bing.SeparatesCircles X) (j : Bing.UnionLaw X) : Bing.CutLaws X
+CircleMidsets.bing_of_union.{u} {X : Type u} [MetricSpace X] (j : Bing.UnionLaw X) : BingCharacterization X
+CircleMidsets.Bing.Arm.piece.{u} {X : Type u} [MetricSpace X] {x y : X} {M : Set X} {p q : X} (a : Bing.Arm x y M)
+  (hp : p ∈ M) (hq : q ∈ M) (n : p ≠ q) : ∃ H ⊆ M, Bing.Arm p q H
+CircleMidsets.Bing.transition.{u} {X : Type u} [MetricSpace X] {D M : Set X} {f : ↑unitInterval → X}
+  (e : Topology.IsEmbedding f) (cm : IsClosed M) (o : IsOpen D) (cc : IsClosed (D ∩ M ∩ Set.range f)) (s : f 0 ∈ M)
+  (t : f 1 ∈ M) (z : f 0 ∈ D) (n : f 1 ∉ D) :
+  ∃ a b, a < b ∧ f a ∈ M ∧ f b ∈ M ∧ f a ∈ D ∧ f b ∉ D ∧ ∀ i ∈ Set.Ioo a b, f i ∉ M
+CircleMidsets.Bing.joining_arm.{u} {X : Type u} [MetricSpace X] {U : Set X} {x y : X} [CompactSpace X]
+  [LocallyConnectedSpace X] (o : IsOpen U) (h : y ∈ connectedComponentIn U x) (n : x ≠ y) : ∃ M ⊆ U, Bing.Arm x y M
+CircleMidsets.Bing.witness_of_failure.{u} {X : Type u} [MetricSpace X] {A B : Set X} {x y : X} [CompactSpace X]
+  [LocallyConnectedSpace X] (ca : IsClosed A) (cb : IsClosed B) (u : y ∈ connectedComponentIn Aᶜ x)
+  (v : y ∈ connectedComponentIn Bᶜ x) (bad : y ∉ connectedComponentIn (A ∪ B)ᶜ x) :
+  ∃ M N p q, Bing.Witness A B M N x p q
+CircleMidsets.Bing.Arm.pre.{u} {X : Type u} [MetricSpace X] {M : Set X} {p q : X} (a : Bing.Arm p q M) :
+  IsPreconnected M
+CircleMidsets.Bing.Witness.cover.{u} {X : Type u} [MetricSpace X] {A B : Set X} {x : X} {M N Y : Set X} {p q : X}
+  (w : Bing.Witness A B M N x p q) (ca : IsClosed A) (cb : IsClosed B) (cy : IsClosed Y) (s : M ∪ N ⊆ Y)
+  (d : Disjoint Y (A ∩ B)) : ∃ L R', IsClosed L ∧ IsClosed R' ∧ Y = L ∪ R' ∧ M ⊆ L ∧ N ⊆ R' ∧ L ∩ R' ⊆ (A ∪ B)ᶜ
+CircleMidsets.Bing.clopen_trace.{u} {X : Type u} [MetricSpace X] {F U : Set X} [LocallyConnectedSpace X] (o : IsOpen U)
+  (s : F ⊆ U) (x : X) : IsClopen (Subtype.val ⁻¹' connectedComponentIn U x)
+CircleMidsets.Bing.endpoint_boundary.{u} {X : Type u} [MetricSpace X] {F N : Set X} {p q : X} (H : CohomologyData X)
+  (cn : IsClosed N) (pre : IsPreconnected N) (cf : IsClosed F) (s : F ⊆ N) (a : H.H 0 F ∅) (hp : p ∈ F) (hq : q ∈ F)
+  (dif : ((H.zeroEquiv F cf) a) ⟨p, hp⟩ ≠ ((H.zeroEquiv F cf) a) ⟨q, hq⟩) : (H.δ 0 N) a ≠ 0
+CircleMidsets.Bing.extend_mark.{u} {X : Type u} [MetricSpace X] {M N Y L R' : Set X} {p q : X} (H : CohomologyData X)
+  (cl : IsClosed L) (cr : IsClosed R') (cov : Y = L ∪ R') (m : Bing.Arm p q M) (n : Bing.Arm p q N) (ml : M ⊆ L)
+  (nr : N ⊆ R') (a : H.H 0 (L ∩ R') ∅) (ne : (H.δ 0 N) ((H.res 0 ⋯ ⋯) a) ≠ 0) : ∃ z, (H.res 1 ⋯ ⋯) z ≠ 0
+CircleMidsets.Bing.Witness.obstruction.{u} {X : Type u} [MetricSpace X] {A B : Set X} {x : X} {M N Y : Set X} {p q : X}
+  (H : CohomologyData X) [LocallyConnectedSpace X] (w : Bing.Witness A B M N x p q) (ca : IsClosed A) (cb : IsClosed B)
+  (cy : IsClosed Y) (s : M ∪ N ⊆ Y) (d : Disjoint Y (A ∩ B)) : ∃ z, (H.res 1 s ⋯) z ≠ 0
+CircleMidsets.Bing.closedSide_closed.{u} {X : Type u} [MetricSpace X] {K : Set X} [LocallyConnectedSpace X]
+  (ck : IsClosed K) (x : X) : IsClosed (Bing.closedSide K x)
+CircleMidsets.Bing.choose_side.{u} {X : Type u} [MetricSpace X] {F K : Set X} (sc : Bing.SeparatesCircles X)
+  (φ : ↑K ≃ₜ ↑S1) (c : IsPreconnected F) (d : Disjoint K F) : ∃ x ∈ Kᶜ, Disjoint (Bing.closedSide K x) F
+CircleMidsets.Bing.janiszewski.{u} {X : Type u} [MetricSpace X] {A B : Set X} {x y : X} [LocallyConnectedSpace X]
+  [CompactSpace X] (H : CohomologyData X) (sc : Bing.SeparatesCircles X) (sl : Bing.SideLaw H) (ca : IsClosed A)
+  (cb : IsClosed B) (c : IsPreconnected (A ∩ B)) (u : y ∈ connectedComponentIn Aᶜ x)
+  (v : y ∈ connectedComponentIn Bᶜ x) : y ∈ connectedComponentIn (A ∪ B)ᶜ x
+CircleMidsets.Bing.union_of_sides.{u} {X : Type u} [MetricSpace X] [LocallyConnectedSpace X] [CompactSpace X]
+  (H : CohomologyData X) (sc : Bing.SeparatesCircles X) (sl : Bing.SideLaw H) : Bing.UnionLaw X
+CircleMidsets.bing_of_sides.{u} {X : Type u} [MetricSpace X] [CompactSpace X] (s : Bing.SideLaw (Cech.model X)) :
+  BingCharacterization X
+CircleMidsets.Bing.FullCarrier.connecting.{u} {X : Type u} [MetricSpace X] {A B : Set X} {H : CohomologyData X}
+  (h : Bing.FullCarrier H) (ca : IsClosed A) (cb : IsClosed B) (cov : A ∪ B = Set.univ) (na : A ≠ Set.univ)
+  (nb : B ≠ Set.univ) : ∃ b, (H.mvΔ 1 A B ∅) b ≠ 0
+CircleMidsets.Bing.side_cover.{u} {X : Type u} [MetricSpace X] {K : Set X} {x y : X} [LocallyConnectedSpace X]
+  (ck : IsClosed K) (hx : x ∈ Kᶜ) (hy : y ∈ Kᶜ) (n : y ∉ connectedComponentIn Kᶜ x) :
+  ∃ B,
+    IsClosed B ∧
+      Bing.closedSide K x ∪ B = Set.univ ∧ Bing.closedSide K x ∩ B = K ∧ Bing.closedSide K x ≠ Set.univ ∧ B ≠ Set.univ
+CircleMidsets.Bing.FullCarrier.no_line.{u} {X : Type u} [MetricSpace X] {H : CohomologyData X} [LocallyConnectedSpace X]
+  (h : Bing.FullCarrier H) : Bing.NoLinearCut X
+CircleMidsets.Bing.FullCarrier.sides.{u} {X : Type u} [MetricSpace X] {H : CohomologyData X} [LocallyConnectedSpace X]
+  (h : Bing.FullCarrier H) (sc : Bing.SeparatesCircles X) : Bing.SideLaw H
+CircleMidsets.Bing.cutLaws_of_carrier.{u} {X : Type u} [MetricSpace X] {H : CohomologyData X} [CompactSpace X]
+  [LocallyConnectedSpace X] (h : Bing.FullCarrier H) (sc : Bing.SeparatesCircles X) : Bing.CutLaws X
+CircleMidsets.Bing.recognize_carrier.{u} {X : Type u} [MetricSpace X] {H : CohomologyData X} [CompactSpace X]
+  [LocallyConnectedSpace X] [ConnectedSpace X] [Nontrivial X] (h : Bing.FullCarrier H) (sc : Bing.SeparatesCircles X) :
+  Nonempty (X ≃ₜ ↑S2)
+CircleMidsets.Bing.carrier_of_midsets.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X]
+  (m : HasSphericalMidsets X 2) : Bing.FullCarrier (Cech.model X)
+CircleMidsets.Bing.pull_restrict.{u, v} {X : Type u} [MetricSpace X] {Y : Type v} [MetricSpace Y] (f : X → Y)
+  (c : Continuous f) (i : ℕ) (A : Set X) (B : Set Y) (m : Set.MapsTo f A B) (z : Cech.H i Set.univ ∅) :
+  (Cech.res i ⋯ ⋯) ((Cech.pull i c ⋯) z) = (Cech.induced i ⋯ m ⋯ ⋯) ((Cech.res i ⋯ ⋯) z)
+CircleMidsets.Bing.carrier_homeo.{u, v} {X : Type u} [MetricSpace X] {Y : Type v} [MetricSpace Y] [CompactSpace X]
+  [CompactSpace Y] (e : X ≃ₜ Y) (h : Bing.FullCarrier (Cech.model Y)) : Bing.FullCarrier (Cech.model X)
+CircleMidsets.Bing.sphere_carrier.{u} {X : Type u} [MetricSpace X] [CompactSpace X] (s : Nonempty (X ≃ₜ ↑S2)) :
+  Bing.FullCarrier (Cech.model X)
+CircleMidsets.Bing.sphere_separates.{u} {X : Type u} [MetricSpace X] (s : Nonempty (X ≃ₜ ↑S2)) : Bing.SeparatesCircles X
+CircleMidsets.Bing.sphere_iff_carrier.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [LocallyConnectedSpace X]
+  [Nontrivial X] : Nonempty (X ≃ₜ ↑S2) ↔ Bing.SeparatesCircles X ∧ Bing.FullCarrier (Cech.model X)
+CircleMidsets.Bing.kline_iff_carrier.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [ConnectedSpace X]
+  [LocallyConnectedSpace X] [Nontrivial X] (sc : Bing.SeparatesCircles X) (p : Bing.Pairs X) :
+  BingCharacterization X ↔ Bing.FullCarrier (Cech.model X)
+def CircleMidsets.Bing.SideLaw.{u} : {X : Type u} → [inst : MetricSpace X] → CohomologyData X → Prop :=
+fun {X} [MetricSpace X] H => ∀ (K : Set X), Nonempty (↑K ≃ₜ ↑S1) → ∀ x ∈ Kᶜ, Bing.SideZero H K x
+def CircleMidsets.Bing.SideZero.{u} : {X : Type u} → [inst : MetricSpace X] → CohomologyData X → Set X → X → Prop :=
+fun {X} [MetricSpace X] H K x => ∀ (z : H.H 1 (Bing.closedSide K x) ∅), (H.res 1 ⋯ ⋯) z = 0
+def CircleMidsets.Bing.FullCarrier.{u} : {X : Type u} → [inst : MetricSpace X] → CohomologyData X → Prop :=
+fun {X} [MetricSpace X] H => ∃ α, H.IsMinimalCarrier 2 α Set.univ ⋯
+def CircleMidsets.Bing.UnionLaw.{u} : (X : Type u) → [MetricSpace X] → Prop :=
+fun X [MetricSpace X] =>
+  ∀ (A B : Set X),
+    IsClosed A →
+      IsClosed B →
+        IsPreconnected (A ∩ B) →
+          Bing.LinearSet (A ∩ B) →
+            ∀ (x y : X),
+              y ∈ connectedComponentIn Aᶜ x → y ∈ connectedComponentIn Bᶜ x → y ∈ connectedComponentIn (A ∪ B)ᶜ x
+def CircleMidsets.Bing.Pairs.{u} : (X : Type u) → [MetricSpace X] → Prop :=
+fun X [MetricSpace X] => ∀ (a b : X), a ≠ b → IsConnected {a, b}ᶜ
+def CircleMidsets.Bing.SeparatesCircles.{u} : (X : Type u) → [MetricSpace X] → Prop :=
+fun X [MetricSpace X] => ∀ (K : Set X), Nonempty (↑K ≃ₜ ↑S1) → ¬IsPreconnected Kᶜ
+CircleMidsets.Bing.Steady.on_piece.{u} {X : Type u} [MetricSpace X] {A K : Set X} {x y : X} {f : X → F2}
+  (a : Bing.Steady A f) (c : IsPreconnected K) (s : K ⊆ A) (hx : x ∈ K) (hy : y ∈ K) : f x = f y
+CircleMidsets.Bing.Mark.Good.mono.{u} {X : Type u} [MetricSpace X] {U V : Set X} {f : X → F2} {m : Bing.Mark X}
+  (h : m.Good U f) (s : V ⊆ U) : m.Good V f
+CircleMidsets.Bing.Mark.Splits.mono.{u} {X : Type u} [MetricSpace X] {U V : Set X} {m : Bing.Mark X} (h : m.Splits U)
+  (s : V ⊆ U) : m.Splits V
+CircleMidsets.Bing.Mark.Good.shift.{u} {X : Type u} [MetricSpace X] {U : Set X} {f : X → F2} {m : Bing.Mark X}
+  (h : m.Good U f) (k : F2) : m.Good U fun x => f x - k
+CircleMidsets.Bing.Mark.normalized.{u} {X : Type u} [MetricSpace X] {U : Set X} {m : Bing.Mark X} (h : m.Splits U)
+  (x : X) : ∃ f, m.Good U f ∧ f x = 0
+CircleMidsets.Bing.Mark.Good.difference.{u} {X : Type u} [MetricSpace X] {K U V : Set X} {f g : X → F2}
+  {m : Bing.Mark X} (a : m.Good U f) (b : m.Good V g) (c : K ⊆ m.P ∪ m.Q) (u : K ⊆ U) (v : K ⊆ V) :
+  Bing.Steady K fun x => f x - g x
+CircleMidsets.Bing.Mark.Good.propagate.{u} {X : Type u} [MetricSpace X] {K U V : Set X} {x y : X} {f g : X → F2}
+  {m : Bing.Mark X} (a : m.Good U f) (b : m.Good V g) (c : K ⊆ m.P ∪ m.Q) (u : K ⊆ U) (v : K ⊆ V) (k : IsPreconnected K)
+  (hx : x ∈ K) (hy : y ∈ K) (e : f x = g x) : f y = g y
+CircleMidsets.Bing.Mark.avoidP.{u} {X : Type u} [MetricSpace X] {U : Set X} (m : Bing.Mark X) (s : U ⊆ m.P) : m.Splits U
+CircleMidsets.Bing.Mark.avoidQ.{u} {X : Type u} [MetricSpace X] {U : Set X} (m : Bing.Mark X) (s : U ⊆ m.Q) : m.Splits U
+CircleMidsets.Bing.Witness.persists.{u} {X : Type u} [MetricSpace X] {A B U : Set X} {x : X} [LocallyConnectedSpace X]
+  {p q : X} {M N : Set X} (w : Bing.Witness A B M N x p q) (ca : IsClosed A) (cb : IsClosed B) (s : M ∪ N ⊆ U) :
+  ¬(Bing.cutMark ca cb x).Splits U
+CircleMidsets.Bing.Mark.vote_ab (a c : F2) : Bing.Mark.vote a a c = a
+CircleMidsets.Bing.Mark.vote_bc (a b : F2) : Bing.Mark.vote a b b = b
+CircleMidsets.Bing.Mark.vote_ac (a b : F2) : Bing.Mark.vote a b a = a
+CircleMidsets.Bing.Mark.vote_shift (a b c t : F2) : Bing.Mark.vote a b c - t = Bing.Mark.vote (a - t) (b - t) (c - t)
+CircleMidsets.Bing.Mark.steady_vote.{u} {X : Type u} [MetricSpace X] {A B U C : Set X} {f g h : X → F2}
+  (a : Bing.Steady (U \ A) f) (b : Bing.Steady (U \ B) g) (c : Bing.Steady (U \ C) h) (ab : Disjoint (U ∩ A) B)
+  (ac : Disjoint (U ∩ A) C) (bc : Disjoint (U ∩ B) C) (ea : ∀ t ∈ U ∩ A, g t = h t) (eb : ∀ t ∈ U ∩ B, f t = h t)
+  (ec : ∀ t ∈ U ∩ C, f t = g t) : Bing.Steady U fun t => Bing.Mark.vote (f t) (g t) (h t)
+CircleMidsets.Bing.Mark.good_vote.{u} {X : Type u} [MetricSpace X] {A B U : Set X} {m : Bing.Mark X} {C : Set X}
+  {f g h : X → F2} (a : m.Good (U \ A) f) (b : m.Good (U \ B) g) (c : m.Good (U \ C) h) (ab : Disjoint (U ∩ A) B)
+  (ac : Disjoint (U ∩ A) C) (bc : Disjoint (U ∩ B) C) (ea : ∀ t ∈ U ∩ A, g t = h t) (eb : ∀ t ∈ U ∩ B, f t = h t)
+  (ec : ∀ t ∈ U ∩ C, f t = g t) : m.Good U fun t => Bing.Mark.vote (f t) (g t) (h t)
+CircleMidsets.Bing.Mark.Reach.agree.{u} {X : Type u} [MetricSpace X] {A B U : Set X} {x : X} {m : Bing.Mark X}
+  {C : Set X} {g h : X → F2} (r : Bing.Mark.Reach U x A B C) (cover : U ⊆ m.P ∪ m.Q) (b : m.Good (U \ B) g)
+  (c : m.Good (U \ C) h) (e : g x = h x) (t : X) (ht : t ∈ U ∩ A) : g t = h t
+CircleMidsets.Bing.Mark.three_deletions.{u} {X : Type u} [MetricSpace X] {A B U : Set X} {x : X} {m : Bing.Mark X}
+  {C : Set X} (cover : U ⊆ m.P ∪ m.Q) (ra : Bing.Mark.Reach U x A B C) (rb : Bing.Mark.Reach U x B A C)
+  (rc : Bing.Mark.Reach U x C A B) (bad : ¬m.Splits U) : ¬m.Splits (U \ A) ∨ ¬m.Splits (U \ B) ∨ ¬m.Splits (U \ C)
+CircleMidsets.Bing.Mark.Good.transfer.{u} {X : Type u} [MetricSpace X] {A : Set X} {m : Bing.Mark X} {f g : X → F2}
+  (a : m.Good A f) (s : ∀ x ∈ A, ∀ᶠ (y : X) in nhds x, g y = f y) : m.Good A g
+CircleMidsets.Bing.Mark.Good.extend.{u} {X : Type u} [MetricSpace X] {A : Set X} {m : Bing.Mark X} {f : X → F2}
+  (a : m.Good A f) (c : A ⊆ m.P ∪ m.Q) : ∃ V, IsOpen V ∧ A ⊆ V ∧ m.Good V f
+CircleMidsets.Bing.Mark.Good.patch.{u} {X : Type u} [MetricSpace X] {A B : Set X} {m : Bing.Mark X} {f g : X → F2}
+  (a : m.Good A f) (b : m.Good B g) (ca : IsClosed A) (cb : IsClosed B) (c : A ∪ B ⊆ m.P ∪ m.Q)
+  (h : Set.EqOn f g (A ∩ B)) : ∃ k, m.Good (A ∪ B) k ∧ Set.EqOn k f A ∧ Set.EqOn k g B
+CircleMidsets.Bing.Mark.Splits.union_small.{u} {X : Type u} [MetricSpace X] {A B : Set X} {m : Bing.Mark X}
+  (a : m.Splits A) (b : m.Splits B) (ca : IsClosed A) (cb : IsClosed B) (c : A ∪ B ⊆ m.P ∪ m.Q)
+  (t : (A ∩ B).Subsingleton) : m.Splits (A ∪ B)
+CircleMidsets.Bing.Mark.minimal_bad.{u} {X : Type u} [MetricSpace X] {F : Set X} {m : Bing.Mark X} [CompactSpace X]
+  (cf : IsClosed F) (c : F ⊆ m.P ∪ m.Q) (bad : ¬m.Splits F) :
+  ∃ M ⊆ F, IsClosed M ∧ ¬m.Splits M ∧ ∀ T ⊆ M, IsClosed T → ¬M ⊆ T → m.Splits T
+CircleMidsets.Bing.Mark.tiny_choice.{u} {X : Type u} [MetricSpace X] {K : Set X} {m : Bing.Mark X} (c : K ⊆ m.P ∪ m.Q)
+  (tiny : K.Subsingleton) : m.Splits K
+CircleMidsets.Bing.Mark.splits_line.{u} {X : Type u} [MetricSpace X] {F : Set X} {m : Bing.Mark X} [CompactSpace X]
+  (cf : IsClosed F) (c : F ⊆ m.P ∪ m.Q) (l : Bing.LinearSet F) : m.Splits F
+CircleMidsets.Bing.Mark.Good.arc_end.{u} {X : Type u} [MetricSpace X] {A B U : Set X} {x y : X} {m : Bing.Mark X}
+  {f g : X → F2} (a : m.Good A f) (b : m.Good B g) (c : U ⊆ m.P ∪ m.Q) (test : m.CircleTest U) (s : A ⊆ U) (t : B ⊆ U)
+  (r : Bing.Arm x y A) (l : Bing.Arm x y B) (h : f x = g x) : f y = g y
+CircleMidsets.Bing.Mark.arm_inside.{u} {X : Type u} [MetricSpace X] {A : Set X} {x y : X} (path : IsPathConnected A)
+  (hx : x ∈ A) (hy : y ∈ A) (n : x ≠ y) : ∃ M ⊆ A, Bing.Arm x y M
+CircleMidsets.Bing.Mark.Good.agree.{u} {X : Type u} [MetricSpace X] {A B U : Set X} {x : X} {m : Bing.Mark X}
+  {f g : X → F2} (a : m.Good A f) (b : m.Good B g) (c : U ⊆ m.P ∪ m.Q) (test : m.CircleTest U) (s : A ⊆ U) (t : B ⊆ U)
+  (r : IsPathConnected A) (l : IsPathConnected B) (hx : x ∈ A ∩ B) (h : f x = g x) : Set.EqOn f g (A ∩ B)
+CircleMidsets.Bing.Mark.Arrival.unique.{u} {X : Type u} [MetricSpace X] {U : Set X} {x : X} {m : Bing.Mark X} {r : X}
+  {a b : F2} (u : m.Arrival U r x a) (v : m.Arrival U r x b) (cover : U ⊆ m.P ∪ m.Q) (test : m.CircleTest U) : a = b
+CircleMidsets.Bing.Mark.reach_choice.{u} {X : Type u} [MetricSpace X] {A U : Set X} {x : X} {m : Bing.Mark X} {r : X}
+  [CompactSpace X] (cover : U ⊆ m.P ∪ m.Q) (s : A ⊆ U) (c : IsPathConnected A) (hr : r ∈ A) (hx : x ∈ A) :
+  ∃ F ⊆ A, IsClosed F ∧ IsPathConnected F ∧ r ∈ F ∧ x ∈ F ∧ m.Splits F
+CircleMidsets.Bing.Mark.arrival_exists.{u} {X : Type u} [MetricSpace X] {A U : Set X} {x : X} {m : Bing.Mark X} {r : X}
+  [CompactSpace X] (cover : U ⊆ m.P ∪ m.Q) (s : A ⊆ U) (c : IsPathConnected A) (hr : r ∈ A) (hx : x ∈ A) :
+  ∃ a, m.Arrival U r x a
+CircleMidsets.Bing.Mark.Arrival.through.{u} {X : Type u} [MetricSpace X] {A U : Set X} {x y : X} {m : Bing.Mark X}
+  {r : X} {a : F2} [CompactSpace X] (u : m.Arrival U r x a) (cover : U ⊆ m.P ∪ m.Q) (test : m.CircleTest U) (s : A ⊆ U)
+  (c : IsPathConnected A) (hx : x ∈ A) (hy : y ∈ A) :
+  ∃ v, m.Arrival U r y v ∧ (A ⊆ m.P → a = v) ∧ (A ⊆ m.Q → a - m.w x = v - m.w y)
+CircleMidsets.Bing.Mark.Arrival.read.{u} {X : Type u} [MetricSpace X] {U : Set X} {x : X} {m : Bing.Mark X} {r : X}
+  {a : F2} (u : m.Arrival U r x a) (cover : U ⊆ m.P ∪ m.Q) (test : m.CircleTest U) : m.readAt U r x = a
+CircleMidsets.Bing.Mark.values.{u} {X : Type u} [MetricSpace X] {A U : Set X} {x y : X} {m : Bing.Mark X} {r : X}
+  [CompactSpace X] (cover : U ⊆ m.P ∪ m.Q) (test : m.CircleTest U) (u : ∃ a, m.Arrival U r x a) (s : A ⊆ U)
+  (c : IsPathConnected A) (hx : x ∈ A) (hy : y ∈ A) :
+  (A ⊆ m.P → m.readAt U r x = m.readAt U r y) ∧ (A ⊆ m.Q → m.readAt U r x - m.w x = m.readAt U r y - m.w y)
+CircleMidsets.Bing.Mark.root_const.{u} {X : Type u} [MetricSpace X] {U : Set X} {x y : X}
+  (h : y ∈ connectedComponentIn U x) :
+  Bing.Mark.rootOf (connectedComponentIn U x) x = Bing.Mark.rootOf (connectedComponentIn U y) y
+CircleMidsets.Bing.Mark.detect_open.{u} {X : Type u} [MetricSpace X] {U : Set X} {m : Bing.Mark X} [CompactSpace X]
+  [LocallyConnectedSpace X] (ou : IsOpen U) (cover : U ⊆ m.P ∪ m.Q) (test : m.CircleTest U) : m.Splits U
+CircleMidsets.Bing.Mark.essential_circle.{u} {X : Type u} [MetricSpace X] {U : Set X} {m : Bing.Mark X} [CompactSpace X]
+  [LocallyConnectedSpace X] (ou : IsOpen U) (cover : U ⊆ m.P ∪ m.Q) (bad : ¬m.Splits U) :
+  ∃ K ⊆ U, Nonempty (↑K ≃ₜ ↑S1) ∧ ¬m.Splits K
+CircleMidsets.Bing.Mark.assemble.{u} {X : Type u} [MetricSpace X] {K : Set X} {m : Bing.Mark X} (ck : IsCompact K)
+  (s : K ⊆ m.P ∪ m.Q) (f : X → F2)
+  (h : ∀ x ∈ K, ∃ g T, m.Good T g ∧ T ∈ nhds x ∧ ∀ᶠ (y : X) in nhdsWithin x K, g y = f y) : m.Splits K
+CircleMidsets.Bing.Mark.detect_compact.{u} {X : Type u} [MetricSpace X] {K : Set X} {m : Bing.Mark X} [CompactSpace X]
+  (ck : IsCompact K) (k : IsConnected K) [LocallyConnectedSpace ↑K] (cover : K ⊆ m.P ∪ m.Q) (test : m.CircleTest K) :
+  m.Splits K
+CircleMidsets.Bing.Mark.late {p : ℕ → Prop} (h : ∀ᶠ (i : ℕ) in Filter.atTop, p i) : ∀ᶠ (i : ℕ) in ↑Bing.Mark.along, p i
+CircleMidsets.Bing.Mark.acc_closed.{u} {X : Type u} [MetricSpace X] (S : ℕ → Set X) : IsClosed (Bing.Mark.acc S)
+CircleMidsets.Bing.Mark.acc_in.{u} {X : Type u} [MetricSpace X] {A : Set X} {S : ℕ → Set X} (h : IsClosed A)
+  (s : ∀ᶠ (i : ℕ) in ↑Bing.Mark.along, S i ⊆ A) : Bing.Mark.acc S ⊆ A
+CircleMidsets.Bing.Mark.acc_upper.{u} {X : Type u} [MetricSpace X] {U : Set X} {S : ℕ → Set X} [CompactSpace X]
+  (o : IsOpen U) (s : Bing.Mark.acc S ⊆ U) : ∀ᶠ (i : ℕ) in ↑Bing.Mark.along, S i ⊆ U
+CircleMidsets.Bing.Mark.acc_pre.{u} {X : Type u} [MetricSpace X] {S : ℕ → Set X} [CompactSpace X]
+  (h : ∀ᶠ (i : ℕ) in ↑Bing.Mark.along, IsPreconnected (S i)) : IsPreconnected (Bing.Mark.acc S)
+CircleMidsets.Bing.Mark.acc_cover.{u} {X : Type u} [MetricSpace X] {U : Set X} {x : X} {S : ℕ → Set X} {n : ℕ}
+  {H : Fin n → ℕ → Set X} (s : ∀ᶠ (i : ℕ) in Filter.atTop, S i ∩ U ⊆ ⋃ j, H j i) (hx : x ∈ Bing.Mark.acc S)
+  (u : U ∈ nhds x) : ∃ j, x ∈ Bing.Mark.acc (H j)
+CircleMidsets.Bing.Mark.Pieces.local.{u} {X : Type u} [MetricSpace X] {S : ℕ → Set X} [CompactSpace X]
+  (a : Bing.Mark.Pieces S) : LocallyConnectedSpace ↑(Bing.Mark.acc S)
+CircleMidsets.Bing.Mark.Escape.outside.{u} {X : Type u} [MetricSpace X] {m : Bing.Mark X} {S T : ℕ → Set X}
+  (e : m.Escape S T) : Bing.Mark.acc S ⊆ (⋃ i, T i)ᶜ
+CircleMidsets.Bing.Mark.Escape.nonseparating.{u} {X : Type u} [MetricSpace X] {m : Bing.Mark X} {S T : ℕ → Set X}
+  [CompactSpace X] (e : m.Escape S T) : ∃ K ⊆ Bing.Mark.acc S, Nonempty (↑K ≃ₜ ↑S1) ∧ ¬m.Splits K ∧ IsPreconnected Kᶜ
+CircleMidsets.Bing.union_of_growth.{u} {X : Type u} [MetricSpace X] {A B : Set X} {x y : X} [CompactSpace X]
+  [LocallyConnectedSpace X] (sc : Bing.SeparatesCircles X) (g : Bing.Growth X) (a : IsClosed A) (b : IsClosed B)
+  (c : IsPreconnected (A ∩ B)) (u : y ∈ connectedComponentIn Aᶜ x) (v : y ∈ connectedComponentIn Bᶜ x) :
+  y ∈ connectedComponentIn (A ∪ B)ᶜ x
+CircleMidsets.Bing.bing_of_growth.{u} {X : Type u} [MetricSpace X] (g : Bing.Growth X) : BingCharacterization X
+CircleMidsets.Bing.Mark.Good.gap.{u} {X : Type u} [MetricSpace X] {A B U W : Set X} {x y : X} {m : Bing.Mark X}
+  {f g : X → F2} (a : m.Good A f) (b : m.Good B g) (c : U ⊆ m.P ∪ m.Q) (s : A ⊆ U) (t : B ⊆ U) (ca : IsClosed A)
+  (sx : x ∈ A) (sy : y ∈ A) (l : Bing.Arm x y B) (h : f x = g x) (n : f y ≠ g y) (cw : IsClosed W)
+  (meet : B ∩ W ⊆ {x, y}) : m.Gap (B ∪ W) A
+CircleMidsets.Bing.Mark.find_gap.{u} {X : Type u} [MetricSpace X] {A K : Set X} {x y : X} {m : Bing.Mark X}
+  [CompactSpace X] (c : K ⊆ m.P ∪ m.Q) (ck : Nonempty (↑K ≃ₜ ↑S1)) (bad : ¬m.Splits K) (ca : IsClosed A)
+  (s : A ⊆ m.P ∪ m.Q) (g : m.Splits A) (hx : x ∈ A ∩ K) (hy : y ∈ A ∩ K) (n : x ≠ y) : m.Gap K A
+CircleMidsets.Bing.Mark.Three.closed.{u} {X : Type u} [MetricSpace X] {E K W O G : Set X} {B' R' : Fin 3 → Set X}
+  (a : Bing.Mark.Three K E O G W B' R') : IsClosed (Bing.Mark.tree W B')
+CircleMidsets.Bing.Mark.Three.free.{u} {X : Type u} [MetricSpace X] {E K W O G : Set X} {B' R' : Fin 3 → Set X}
+  (a : Bing.Mark.Three K E O G W B' R') : Disjoint (Bing.Mark.tree W B') E
+CircleMidsets.Bing.Mark.Three.splits.{u} {X : Type u} [MetricSpace X] {E K W : Set X} {m : Bing.Mark X} {O G : Set X}
+  {B' R' : Fin 3 → Set X} [CompactSpace X] (a : Bing.Mark.Three K E O G W B' R') (c : Eᶜ ⊆ m.P ∪ m.Q) :
+  m.Splits (Bing.Mark.tree W B')
+CircleMidsets.Bing.Mark.Three.connector.{u} {X : Type u} [MetricSpace X] {E K W : Set X} {x y : X} {O G : Set X}
+  {B' R' : Fin 3 → Set X} (a : Bing.Mark.Three K E O G W B' R') (hx : x ∈ Bing.Mark.tree W B')
+  (hy : y ∈ Bing.Mark.tree W B') (n : x ≠ y) : ∃ J ⊆ Bing.Mark.tree W B', Bing.Arm x y J ∧ ∃ i, Disjoint J (R' i)
+CircleMidsets.Bing.Mark.Three.replace.{u} {X : Type u} [MetricSpace X] {E K W : Set X} {m : Bing.Mark X} {O G : Set X}
+  {B' R' : Fin 3 → Set X} [CompactSpace X] (a : Bing.Mark.Three K E O G W B' R') (c : Eᶜ ⊆ m.P ∪ m.Q) (d : Disjoint K E)
+  (ck : Nonempty (↑K ≃ₜ ↑S1)) (bad : ¬m.Splits K) : ∃ L D J R, m.Replacement K E O G L D J R
+CircleMidsets.Bing.Mark.carry_attached.{u} {X : Type u} [MetricSpace X] {D L J H : Set X} (l : IsClosed L)
+  (d : IsClosed D) (s : H ⊆ L ∪ D) (p : IsPreconnected H) (seam : L ∩ D ⊆ J) (j : IsPreconnected J)
+  (t : (H ∩ J).Nonempty) : IsPreconnected (H ∩ L ∪ J)
+CircleMidsets.Bing.Mark.Replacement.carries.{u} {X : Type u} [MetricSpace X] {D E K : Set X} {m : Bing.Mark X}
+  {O G L J R H : Set X} (r : m.Replacement K E O G L D J R) (s : H ⊆ K) (p : IsPreconnected H) :
+  IsPreconnected (Bing.Mark.carry L J H)
+CircleMidsets.Bing.Mark.Replacement.move.{u} {X : Type u} [MetricSpace X] {D E K : Set X} {m : Bing.Mark X}
+  {O G L J R : Set X} (r : m.Replacement K E O G L D J R) : Bing.Mark.Move K (J ∪ L) G
+CircleMidsets.Bing.Mark.reindex.{u, u_1} {X : Type u} [MetricSpace X] {K : Set X} {ε : ℝ} {ι : Type u_1} [Fintype ι]
+  (H : ι → Set X) (e : K = ⋃ i, H i) (p : ∀ (i : ι), IsPreconnected (H i)) (s : ∀ (i : ι), Bing.Small ε (H i)) :
+  Bing.Mark.FiniteMesh K ε
+CircleMidsets.Bing.Mark.fine_arm.{u} {X : Type u} [MetricSpace X] {A : Set X} {x y : X} {ε : ℝ} (r : Bing.Arm x y A)
+  (h : 0 < ε) : Bing.Mark.FiniteMesh A ε
+CircleMidsets.Bing.Mark.fine_circle.{u} {X : Type u} [MetricSpace X] {K : Set X} {ε : ℝ} (c : Nonempty (↑K ≃ₜ ↑S1))
+  (n : ¬K.Subsingleton) (h : 0 < ε) : IsPreconnected K ∧ Bing.Mark.FiniteMesh K ε
+CircleMidsets.Bing.Mark.Shift.trans.{u} {X : Type u} [MetricSpace X] {A B D : Set X} {ε δ : ℝ} {z' : ℕ → X} {i j : ℕ}
+  (a : Bing.Mark.Shift z' i ε A B) (b : Bing.Mark.Shift z' j δ B D) (ij : i ≤ j) : Bing.Mark.Shift z' i (ε + δ) A D
+CircleMidsets.Bing.Mark.shift_self.{u} {X : Type u} [MetricSpace X] {ε : ℝ} (p : 0 ≤ ε) (i : ℕ) (z : ℕ → X)
+  (A : Set X) : Bing.Mark.Shift z i ε A A
+CircleMidsets.Bing.Mark.shift_many.{u} {X : Type u} [MetricSpace X] {S : ℕ → Set X} {z' : ℕ → X}
+  (h : ∀ (i : ℕ), Bing.Mark.Shift z' i (Bing.Mark.tol i - Bing.Mark.tol (i + 1)) (S i) (S (i + 1))) {i j : ℕ}
+  (w : i ≤ j) : Bing.Mark.Shift z' i (Bing.Mark.tol i - Bing.Mark.tol j) (S i) (S j)
+CircleMidsets.Bing.Mark.tol_pos (i : ℕ) : 0 < Bing.Mark.tol i
+CircleMidsets.Bing.Mark.tol_step (i : ℕ) : 0 < Bing.Mark.tol i - Bing.Mark.tol (i + 1)
+CircleMidsets.Bing.Mark.tol_small (ε : ℝ) (h : 0 < ε) : ∀ᶠ (i : ℕ) in Filter.atTop, Bing.Mark.tol i < ε
+CircleMidsets.Bing.Mark.shift_pieces.{u} {X : Type u} [MetricSpace X] {S : ℕ → Set X} {z' : ℕ → X} (d : DenseRange z')
+  (f : ∀ (i : ℕ) (ε : ℝ), 0 < ε → Bing.Mark.FiniteMesh (S i) ε)
+  (h : ∀ (i : ℕ), Bing.Mark.Shift z' i (Bing.Mark.tol i - Bing.Mark.tol (i + 1)) (S i) (S (i + 1))) : Bing.Mark.Pieces S
+CircleMidsets.Bing.Mark.Region.compact.{u} {X : Type u} [MetricSpace X] {E K : Set X} {m : Bing.Mark X}
+  (a : m.Region K E) : IsCompact K
+CircleMidsets.Bing.Mark.Region.nt.{u} {X : Type u} [MetricSpace X] {E K : Set X} {m : Bing.Mark X} (a : m.Region K E) :
+  ¬K.Subsingleton
+CircleMidsets.Bing.Mark.Region.base.{u} {X : Type u} [MetricSpace X] {E K : Set X} {m : Bing.Mark X}
+  (a : m.Region K E) : E.Nonempty
+CircleMidsets.Bing.Mark.thicken.{u} {X : Type u} [MetricSpace X] {E K : Set X} [LocallyConnectedSpace X]
+  (c : IsClosed K) (d : Disjoint K E) (a : IsPreconnected E) (b : IsClosed E) (e : E.Nonempty) :
+  ∃ F, E ⊆ interior F ∧ Disjoint K F ∧ IsPreconnected F ∧ IsClosed F
+CircleMidsets.Bing.Mark.Region.widen.{u} {X : Type u} [MetricSpace X] {E K : Set X} {m : Bing.Mark X}
+  [LocallyConnectedSpace X] (a : m.Region K E) : ∃ F, E ⊆ interior F ∧ m.Region K F
+CircleMidsets.Bing.Mark.start_region.{u} {X : Type u} [MetricSpace X] {K : Set X} {m : Bing.Mark X}
+  [LocallyConnectedSpace X] (sc : Bing.SeparatesCircles X) (h : IsPreconnected (m.P ∪ m.Q)ᶜ) (s : K ⊆ m.P ∪ m.Q)
+  (k : Nonempty (↑K ≃ₜ ↑S1)) (n : ¬m.Splits K) : ∃ E, m.Region K E
+CircleMidsets.Bing.Mark.Region.grow.{u} {X : Type u} [MetricSpace X] {E K : Set X} {m : Bing.Mark X} {O G : Set X}
+  [CompactSpace X] (a : m.Region K E) (r : Bing.Mark.Routing X) (o : IsOpen O) (t : O.Nonempty) (s : O ⊆ G)
+  (g : IsOpen G) (u : Bing.Mark.Accessible E O G) :
+  ∃ L F, m.Region L F ∧ E ⊆ F ∧ (F ∩ O).Nonempty ∧ Bing.Mark.Move K L G
+CircleMidsets.Bing.Mark.open_unblocked.{u} {X : Type u} [MetricSpace X] {E : Set X} {a b : X} [ConnectedSpace X]
+  (pairs : Bing.Pairs X) (large : (interior E).Nonempty) (ne : a ≠ b) : ∃ y ∈ E, y ∉ {a, b}
+CircleMidsets.Bing.Mark.global_access.{u} {X : Type u} [MetricSpace X] {E : Set X} [ConnectedSpace X]
+  (pairs : Bing.Pairs X) (large : (interior E).Nonempty) (U : Set X) : Bing.Mark.Accessible E U Set.univ
+CircleMidsets.Bing.Mark.Near.more.{u} {X : Type u} [MetricSpace X] {E F : Set X} {r : ℝ} (e : Bing.Mark.Near E r)
+  (s : E ⊆ F) : Bing.Mark.Near F r
+CircleMidsets.Bing.Mark.shell {r : ℝ} (a b : ℝ) (h : 0 < r) : ∃ u, 2 * r ≤ u ∧ u ≤ 8 * r ∧ r ≤ |a - u| ∧ r ≤ |b - u|
+CircleMidsets.Bing.Mark.local_access.{u} {X : Type u} [MetricSpace X] {r : ℝ} [CompactSpace X] [ConnectedSpace X]
+  [LocallyConnectedSpace X] (pairs : Bing.Pairs X) (h : 0 < r) :
+  ∃ δ > 0,
+    ∀ (E : Set X),
+      (interior E).Nonempty →
+        Bing.Mark.Near E δ → ∀ (p : X), ∀ U ⊆ Metric.ball p r, Bing.Mark.Accessible E U (Metric.ball p (10 * r))
+CircleMidsets.Bing.Mark.fits_ball.{u} {X : Type u} [MetricSpace X] {x : X} {r : ℝ} {p : X} {i : ℕ} {v : ℕ → X}
+  (h : 0 < r) (b : x ∈ Metric.ball p (10 * r)) : Bing.Mark.Fits v r i p x
+CircleMidsets.Bing.Mark.fits_shared.{u} {X : Type u} [MetricSpace X] {x : X} {r : ℝ} {p q : X} {i : ℕ} {v : ℕ → X}
+  (h : 0 < r) (a : Bing.Mark.Fits v r i p x) (b : Bing.Mark.Fits v r i q x)
+  (e : Bing.Mark.shade v r i p = Bing.Mark.shade v r i q) {k : ℕ} (hk : k ≤ i) :
+  Bing.Mark.cell v r p k = Bing.Mark.cell v r q k
+CircleMidsets.Bing.Mark.Within.chain.{u} {X : Type u} [MetricSpace X] {x y z : X} {r : ℝ} {i : ℕ} {v : ℕ → X}
+  {c : Bing.Mark.Color i} (a : Bing.Mark.Within v r c x y) (b : Bing.Mark.Within v r c y z) (h : 0 < r) :
+  Bing.Mark.Within v r c x z
+CircleMidsets.Bing.Mark.Within.bound.{u} {X : Type u} [MetricSpace X] {x y : X} {r : ℝ} {i : ℕ} {v : ℕ → X}
+  {c : Bing.Mark.Color i} (a : Bing.Mark.Within v r c x y) (h : 0 < r) (k : ℕ) (hk : k ≤ i) :
+  |dist x (v k) - dist y (v k)| ≤ 30 * r
+CircleMidsets.Bing.Mark.Batch.add.{u} {X : Type u} [MetricSpace X] {A B D : Set X} {r : ℝ} {p : X} {i : ℕ} {v : ℕ → X}
+  {c : Bing.Mark.Color i} (a : Bing.Mark.Batch v r c A B) (h : 0 < r) (b : Bing.Mark.Move B D (Metric.ball p (10 * r)))
+  (e : Bing.Mark.shade v r i p = c) : Bing.Mark.Batch v r c A D
+CircleMidsets.Bing.Mark.Batch.shift.{u} {X : Type u} [MetricSpace X] {A B : Set X} {r : ℝ} {i : ℕ} {v : ℕ → X}
+  {c : Bing.Mark.Color i} (a : Bing.Mark.Batch v r c A B) (h : 0 < r) : Bing.Mark.Shift v i (30 * r) A B
+CircleMidsets.Bing.Mark.one_color.{u} {X : Type u} [MetricSpace X] {E K : Set X} {m : Bing.Mark X} {r δ η : ℝ} {i : ℕ}
+  [CompactSpace X] (g : Bing.Mark.Routing X) (h : 0 < r) (j : Bing.Mark.Ready X r δ) (a : m.Region K E)
+  (e : Bing.Mark.Near E δ) (b : 0 < η) (s : Finset X) (c : Bing.Mark.Color i) (v : ℕ → X) :
+  ∃ L F,
+    m.Region L F ∧
+      E ⊆ F ∧ Bing.Mark.Batch v r c K L ∧ ∀ p ∈ s, Bing.Mark.shade v r i p = c → (F ∩ Metric.ball p η).Nonempty
+CircleMidsets.Bing.Mark.many_colors.{u} {X : Type u} [MetricSpace X] {E K : Set X} {m : Bing.Mark X} {r δ η : ℝ} {i : ℕ}
+  [CompactSpace X] (g : Bing.Mark.Routing X) (h : 0 < r) (j : Bing.Mark.Ready X r δ) (a : m.Region K E)
+  (e : Bing.Mark.Near E δ) (b : 0 < η) (s : Finset X) (C : Finset (Bing.Mark.Color i)) (v : ℕ → X) :
+  ∃ L F,
+    m.Region L F ∧
+      E ⊆ F ∧
+        Bing.Mark.Shift v i (↑C.card * (30 * r)) K L ∧
+          ∀ p ∈ s, Bing.Mark.shade v r i p ∈ C → (F ∩ Metric.ball p η).Nonempty
+CircleMidsets.Bing.Mark.net.{u} {X : Type u} [MetricSpace X] {η : ℝ} [CompactSpace X] (b : 0 < η) :
+  ∃ s, ∀ (F : Set X), (∀ p ∈ s, (F ∩ Metric.ball p (η / 2)).Nonempty) → Bing.Mark.Near F η
+CircleMidsets.Bing.Mark.refine_region.{u} {X : Type u} [MetricSpace X] {m : Bing.Mark X} [CompactSpace X]
+  [ConnectedSpace X] [LocallyConnectedSpace X] (g : Bing.Mark.Routing X) (pairs : Bing.Pairs X) (i : ℕ) (v : ℕ → X) :
+  ∃ δ > 0,
+    ∀ (K E : Set X),
+      m.Region K E →
+        Bing.Mark.Near E δ →
+          ∀ η > 0,
+            ∃ L F,
+              m.Region L F ∧
+                E ⊆ interior F ∧ Bing.Mark.Shift v i (Bing.Mark.tol i - Bing.Mark.tol (i + 1)) K L ∧ Bing.Mark.Near F η
+CircleMidsets.Bing.Mark.initial_region.{u} {X : Type u} [MetricSpace X] {E K : Set X} {m : Bing.Mark X} {η : ℝ}
+  [CompactSpace X] [ConnectedSpace X] (g : Bing.Mark.Routing X) (pairs : Bing.Pairs X) (a : m.Region K E) (b : 0 < η) :
+  ∃ L F, m.Region L F ∧ Bing.Mark.Near F η
+CircleMidsets.Bing.Mark.grow_sequence.{u} {X : Type u} [MetricSpace X] {E K : Set X} {m : Bing.Mark X} [CompactSpace X]
+  [ConnectedSpace X] [LocallyConnectedSpace X] (g : Bing.Mark.Routing X) (p : Bing.Pairs X) (a : m.Region K E) :
+  ∃ S T, m.Escape S T
+CircleMidsets.Bing.Mark.growth_of_routing.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [ConnectedSpace X]
+  [LocallyConnectedSpace X] (g : Bing.Mark.Routing X) (p : Bing.Pairs X) (sc : Bing.SeparatesCircles X) : Bing.Growth X
+CircleMidsets.Bing.Mark.bing_of_routing.{u} {X : Type u} [MetricSpace X] (g : Bing.Mark.Routing X) :
+  BingCharacterization X
+CircleMidsets.Bing.Mark.path_arm.{u} {X : Type u} [MetricSpace X] {A : Set X} {x y : X} (s : Bing.Arm x y A) :
+  IsPathConnected A
+CircleMidsets.Bing.Mark.Link.trim.{u} {X : Type u} [MetricSpace X] {E K W O G : Set X} {f : ↑unitInterval → X}
+  (a : Bing.Mark.Link W E G f) (o : IsOpen O) (s : W ⊆ O) (c : IsClosed K) (d : Disjoint K E)
+  (hit : (K ∩ Set.range f).Nonempty) : ∃ B R, Bing.Mark.Spoke K E O W B R ∧ B ⊆ Set.range f ∧ R ⊆ Set.range f
+CircleMidsets.Bing.Mark.routing_of_packing.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [ConnectedSpace X]
+  [LocallyConnectedSpace X] [Nontrivial X] (pairs : Bing.Pairs X) (pack : Bing.Mark.Packing X) : Bing.Mark.Routing X
+CircleMidsets.Bing.union_of_packing.{u} {X : Type u} [MetricSpace X] {A B : Set X} {x y : X} [CompactSpace X]
+  [ConnectedSpace X] [LocallyConnectedSpace X] [Nontrivial X] (p : Bing.Pairs X) (sc : Bing.SeparatesCircles X)
+  (pack : Bing.Mark.Packing X) (a : IsClosed A) (b : IsClosed B) (c : IsPreconnected (A ∩ B))
+  (u : y ∈ connectedComponentIn Aᶜ x) (v : y ∈ connectedComponentIn Bᶜ x) : y ∈ connectedComponentIn (A ∪ B)ᶜ x
+CircleMidsets.Bing.bing_of_packing.{u} {X : Type u} [MetricSpace X] (pack : Bing.Mark.Packing X) :
+  BingCharacterization X
+CircleMidsets.Bing.Menger.make.{u} {X : Type u} [MetricSpace X] {A P Q G : Set X} (c : IsPathConnected A) (s : A ⊆ G)
+  (p : (A ∩ P).Nonempty) (q : (A ∩ Q).Nonempty) : ∃ H ⊆ A, Bing.Menger.Route P Q G H
+CircleMidsets.Bing.Menger.Route.props.{u} {X : Type u} [MetricSpace X] {A P Q G : Set X}
+  (h : Bing.Menger.Route P Q G A) : IsClosed A ∧ IsPathConnected A ∧ A ⊆ G ∧ (A ∩ P).Nonempty ∧ (A ∩ Q).Nonempty
+CircleMidsets.Bing.Menger.part_start.{u} {X : Type u} (f : ↑unitInterval → X) (t : ↑unitInterval) :
+  f 0 ∈ Bing.Menger.part f t
+CircleMidsets.Bing.Menger.part_end.{u} {X : Type u} (f : ↑unitInterval → X) (t : ↑unitInterval) :
+  f t ∈ Bing.Menger.part f t
+CircleMidsets.Bing.Menger.part_path.{u} {X : Type u} [MetricSpace X] {f : ↑unitInterval → X} (c : Continuous f)
+  (t : ↑unitInterval) : IsPathConnected (Bing.Menger.part f t)
+CircleMidsets.Bing.Menger.front_closed.{u} {X : Type u} [MetricSpace X] {n : ℕ} {f : Fin n → ↑unitInterval → X}
+  (c : ∀ (i : Fin n), Continuous (f i)) (s : Fin n → ↑unitInterval) : IsClosed (Bing.Menger.front f s)
+CircleMidsets.Bing.Menger.front_mono.{u} {X : Type u} {n : ℕ} (f : Fin n → ↑unitInterval → X) :
+  Monotone (Bing.Menger.front f)
+CircleMidsets.Bing.Menger.stopping.{u} {X : Type u} [MetricSpace X] {n k : ℕ} {P : Set X}
+  {f : Fin n → ↑unitInterval → X} {g : Fin k → ↑unitInterval → X} (c : ∀ (i : Fin n), Continuous (f i))
+  (d : ∀ (i : Fin k), Continuous (g i)) (p : IsClosed P) (h : ∀ (i : Fin n), f i 1 ∈ P) :
+  ∃ a, Antitone a ∧ ∀ (t : Fin k → ↑unitInterval), Bing.Menger.Stop f P g (a t) t
+CircleMidsets.Bing.Menger.reciprocal.{u} {X : Type u} [MetricSpace X] {n k : ℕ} {P Q : Set X}
+  {f : Fin n → ↑unitInterval → X} {g : Fin k → ↑unitInterval → X} (c : ∀ (i : Fin n), Continuous (f i))
+  (d : ∀ (i : Fin k), Continuous (g i)) (p : IsClosed P) (q : IsClosed Q) (h : ∀ (i : Fin n), f i 1 ∈ P)
+  (l : ∀ (i : Fin k), g i 1 ∈ Q) : ∃ s t, Bing.Menger.Stop f P g s t ∧ Bing.Menger.Stop g Q f t s
+CircleMidsets.Bing.Menger.Apart.shrink.{u} {X : Type u} {n : ℕ} {L : Fin n → Set X} (a : Bing.Menger.Apart L)
+  {N : Fin n → Set X} (b : ∀ (i : Fin n), N i ⊆ L i) : Bing.Menger.Apart N
+CircleMidsets.Bing.Menger.Stop.only.{u} {X : Type u} {n k : ℕ} {P : Set X} {f : Fin n → ↑unitInterval → X}
+  {g : Fin k → ↑unitInterval → X} {s : Fin n → ↑unitInterval} {t : Fin k → ↑unitInterval}
+  (a : Bing.Menger.Stop f P g s t) (i : Fin n) (j : Fin k)
+  (h : Bing.Menger.Touch (fun i => Bing.Menger.part (f i) (s i)) (fun j => Bing.Menger.part (g j) (t j)) i j) :
+  f i (s i) ∈ Bing.Menger.part (g j) (t j)
+CircleMidsets.Bing.Menger.Stop.unique.{u} {X : Type u} {n k : ℕ} {P : Set X} {f : Fin n → ↑unitInterval → X}
+  {g : Fin k → ↑unitInterval → X} {s : Fin n → ↑unitInterval} {t : Fin k → ↑unitInterval}
+  (a : Bing.Menger.Stop f P g s t) (b : Bing.Menger.Apart fun j => Bing.Menger.part (g j) (t j)) :
+  Bing.Menger.UniqueTouch (fun i => Bing.Menger.part (f i) (s i)) fun j => Bing.Menger.part (g j) (t j)
+CircleMidsets.Bing.Menger.Stop.ends.{u} {X : Type u} {n k : ℕ} {P : Set X} {f : Fin n → ↑unitInterval → X}
+  {g : Fin k → ↑unitInterval → X} {s : Fin n → ↑unitInterval} {t : Fin k → ↑unitInterval}
+  (a : Bing.Menger.Stop f P g s t) (i : Fin n)
+  (d : ∀ (j : Fin k), Disjoint (Bing.Menger.part (f i) (s i)) (Bing.Menger.part (g j) (t j))) : f i (s i) ∈ P
+CircleMidsets.Bing.Menger.spare.{u} {X : Type u} {n : ℕ} {L : Fin n → Set X} {M : Fin (n + 1) → Set X}
+  (a : Bing.Menger.UniqueTouch L M) : ∃ j, ∀ (i : Fin n), Disjoint (M j) (L i)
+CircleMidsets.Bing.Menger.paired_apart.{u} {X : Type u} {n k : ℕ} {L : Fin n → Set X} {M : Fin k → Set X}
+  (a : Bing.Menger.Apart L) (b : Bing.Menger.Apart M) (u : Bing.Menger.UniqueTouch M L) {H : Fin n → Set X}
+  (h : ∀ (i : Fin n), Bing.Menger.WithinPair L M i (H i)) : Bing.Menger.Apart H
+CircleMidsets.Bing.Menger.spare_apart.{u} {X : Type u} {A : Set X} {n k : ℕ} {R : Set X} {L : Fin n → Set X}
+  {M : Fin k → Set X} (b : Bing.Menger.Apart M) {j : Fin k} (d : ∀ (i : Fin n), Disjoint (M j) (L i))
+  (w : Disjoint R (⋃ i, L i)) (z : ∀ (i : Fin n) (k_1 : Fin k), Bing.Menger.Touch L M i k_1 → Disjoint R (M k_1))
+  {i : Fin n} (h : Bing.Menger.WithinPair L M i A) : Disjoint (M j ∪ R) A
+CircleMidsets.Bing.Menger.finishing.{u} {X : Type u} [MetricSpace X] {y : X} {P Q G R J : Set X} (a : IsPathConnected J)
+  (s : J ⊆ G) (p : (J ∩ P).Nonempty) (q : (J ∩ (Q ∪ R)).Nonempty) (c : IsPathConnected R) (t : R ⊆ G) (h : y ∈ R) :
+  ∃ B ⊆ J ∪ R, Bing.Menger.Route P (Q ∪ {y}) G B
+CircleMidsets.Bing.Menger.reroute.{u} {X : Type u} [MetricSpace X] {y : X} {n : ℕ} {P Q G R : Set X}
+  {f : Fin n → ↑unitInterval → X} {g : Fin (n + 1) → ↑unitInterval → X} (a : Bing.Menger.Fan Q P (G \ R) f)
+  (b : Bing.Menger.Fan P (Q ∪ R) G g) (cp : IsClosed P) (cq : IsClosed Q) (cr : IsClosed R) (r : IsPathConnected R)
+  (w : R ⊆ G) (h : y ∈ R) : Bing.Menger.More n P Q G y
+CircleMidsets.Bing.Menger.Packed.fan.{u} {X : Type u} [MetricSpace X] {n : ℕ} {P Q G : Set X}
+  (h : Bing.Menger.Packed n P Q G) : ∃ f, Bing.Menger.Fan P Q G f
+CircleMidsets.Bing.Menger.Route.turn.{u} {X : Type u} [MetricSpace X] {A P Q G : Set X}
+  (h : Bing.Menger.Route P Q G A) : ∃ B ⊆ A, Bing.Menger.Route Q P G B
+CircleMidsets.Bing.Menger.Packed.turn.{u} {X : Type u} [MetricSpace X] {n : ℕ} {P Q G : Set X}
+  (h : Bing.Menger.Packed n P Q G) : Bing.Menger.Packed n Q P G
+CircleMidsets.Bing.Menger.Route.enlarge.{u} {X : Type u} [MetricSpace X] {A B E P Q G : Set X}
+  (h : Bing.Menger.Route P Q G A) (t : Q ⊆ E) (s : G ⊆ B) : Bing.Menger.Route P E B A
+CircleMidsets.Bing.Menger.add_route.{u} {X : Type u} [MetricSpace X] {B : Set X} {n : ℕ} {P Q G : Set X}
+  {L : Fin n → Set X} (p : ∀ (i : Fin n), Bing.Menger.Route P Q G (L i)) (s : Bing.Menger.Apart L)
+  (t : Bing.Menger.Route P Q G B) (d : ∀ (i : Fin n), Disjoint B (L i)) : Bing.Menger.Packed (n + 1) P Q G
+CircleMidsets.Bing.Menger.More.complete.{u} {X : Type u} [MetricSpace X] {x : X} {n : ℕ} {P Q G R : Set X}
+  (m : Bing.Menger.More n P Q G x) (e : x ∈ R) : Bing.Menger.Packed (n + 1) P (Q ∪ R) G
+CircleMidsets.Bing.Menger.More.finish.{u} {X : Type u} [MetricSpace X] {x : X} {n : ℕ} {P Q G : Set X}
+  (m : Bing.Menger.More n P Q G x) (e : x ∈ Q) : Bing.Menger.Packed (n + 1) P Q G
+CircleMidsets.Bing.Menger.More.spread.{u} {X : Type u} [MetricSpace X] {x : X} {n : ℕ} {P Q G : Set X}
+  (a : Bing.Menger.More n P Q G x) (hx : x ∈ G) (o : IsOpen G) [LocallyPathConnectedSpace X] :
+  ∃ U, IsOpen U ∧ x ∈ U ∧ U ⊆ G ∧ ∀ y ∈ U, Bing.Menger.More n P Q G y
+CircleMidsets.Bing.Menger.Packed.nearby.{u} {X : Type u} [MetricSpace X] {y : X} {n : ℕ} {P Q G : Set X}
+  [LocallyPathConnectedSpace X] (p : Bing.Menger.Packed n P Q (G \ {y})) (o : IsOpen G) (h : y ∈ G) (a : IsClosed P)
+  (b : IsClosed Q) : ∃ U, IsOpen U ∧ y ∈ U ∧ U ⊆ G ∧ ∀ x ∈ U, Bing.Menger.More n P Q G x → Bing.Menger.More n P Q G y
+CircleMidsets.Bing.Menger.Packed.beginAt.{u} {X : Type u} [MetricSpace X] {x : X} {n : ℕ} {P Q G : Set X}
+  (p : Bing.Menger.Packed n P Q (G \ {x})) (h : x ∈ P) (j : x ∈ G) : Bing.Menger.More n P Q G x
+CircleMidsets.Bing.Menger.Strong.drop.{u} {X : Type u} [MetricSpace X] {n : ℕ} {P Q G : Set X}
+  (s : Bing.Menger.Strong (n + 1) P Q G) (x : X) : Bing.Menger.Strong n P Q (G \ {x})
+CircleMidsets.Bing.Menger.pack.{u} {X : Type u} [MetricSpace X] {n : ℕ} {P Q G : Set X} [LocallyPathConnectedSpace X]
+  (a : IsClosed P) (b : IsClosed Q) (o : IsOpen G) (s : Bing.Menger.Strong n P Q G) : Bing.Menger.Packed n P Q G
+CircleMidsets.Bing.Menger.Route.link.{u} {X : Type u} [MetricSpace X] {A P Q G : Set X} (a : Bing.Menger.Route P Q G A)
+  (p : IsClosed P) (q : IsClosed Q) (d : Disjoint P Q) : ∃ f, Bing.Mark.Link P Q G f ∧ Set.range f ⊆ A
+CircleMidsets.Bing.Menger.arcs.{u} {X : Type u} [MetricSpace X] {n : ℕ} {P Q G : Set X} [LocallyPathConnectedSpace X]
+  (a : IsClosed P) (b : IsClosed Q) (o : IsOpen G) (s : Bing.Menger.Strong n P Q G) (d : Disjoint P Q) :
+  ∃ f, (∀ (i : Fin n), Bing.Mark.Link P Q G (f i)) ∧ Bing.Menger.Apart fun i => Set.range (f i)
+CircleMidsets.Bing.Menger.complete_pair.{u} {X : Type u} [Nontrivial X] (F : Finset X) (h : F.card < 3) :
+  ∃ a b, a ≠ b ∧ ↑F ⊆ {a, b}
+CircleMidsets.Bing.Menger.three.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [LocallyConnectedSpace X]
+  [Nontrivial X] : Bing.Mark.Packing X
+CircleMidsets.Bing.split_of_kline.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [ConnectedSpace X]
+  [LocallyConnectedSpace X] [Nontrivial X] (sc : Bing.SeparatesCircles X) (p : Bing.Pairs X) (m : Bing.Mark X)
+  (c : IsPreconnected (m.P ∪ m.Q)ᶜ) : m.Splits (m.P ∪ m.Q)
+CircleMidsets.Bing.no_witness.{u} {X : Type u} [MetricSpace X] {A B : Set X} {x : X} [CompactSpace X] [ConnectedSpace X]
+  [LocallyConnectedSpace X] [Nontrivial X] (sc : Bing.SeparatesCircles X) (p : Bing.Pairs X) (a : IsClosed A)
+  (b : IsClosed B) (c : IsPreconnected (A ∩ B)) {M N : Set X} {u v : X} (w : Bing.Witness A B M N x u v) : False
+CircleMidsets.Bing.union_of_kline.{u} {X : Type u} [MetricSpace X] {A B : Set X} {x y : X} [CompactSpace X]
+  [ConnectedSpace X] [LocallyConnectedSpace X] [Nontrivial X] (sc : Bing.SeparatesCircles X) (p : Bing.Pairs X)
+  (a : IsClosed A) (b : IsClosed B) (c : IsPreconnected (A ∩ B)) (u : y ∈ connectedComponentIn Aᶜ x)
+  (v : y ∈ connectedComponentIn Bᶜ x) : y ∈ connectedComponentIn (A ∪ B)ᶜ x
+CircleMidsets.Bing.cuts_of_kline.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [ConnectedSpace X]
+  [LocallyConnectedSpace X] [Nontrivial X] (sc : Bing.SeparatesCircles X) (p : Bing.Pairs X) : Bing.CutLaws X
+CircleMidsets.Bing.kline.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [ConnectedSpace X] [LocallyConnectedSpace X]
+  [Nontrivial X] (sc : Bing.SeparatesCircles X) (p : Bing.Pairs X) : Nonempty (X ≃ₜ ↑S2)
+CircleMidsets.Bing.sides_of_kline.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [ConnectedSpace X]
+  [LocallyConnectedSpace X] [Nontrivial X] (sc : Bing.SeparatesCircles X) (p : Bing.Pairs X) :
+  Bing.SideLaw (Cech.model X)
+CircleMidsets.bing.{u} {X : Type u} [MetricSpace X] : BingCharacterization X
+def CircleMidsets.Bing.Mark.Packing.{u} : (X : Type u) → [MetricSpace X] → Prop :=
+fun X [MetricSpace X] =>
+  ∀ (W E G : Set X),
+    IsClosed W →
+      IsClosed E →
+        IsOpen G →
+          W ⊆ G →
+            Disjoint W E →
+              (∀ (a b : X), a ≠ b → ∃ x ∈ W \ {a, b}, ∃ y ∈ E, y ∈ connectedComponentIn (G \ {a, b}) x) →
+                ∃ g,
+                  (∀ (i : Fin 3), Bing.Mark.Link W E G (g i)) ∧
+                    ∀ (i j : Fin 3), i ≠ j → Disjoint (Set.range (g i)) (Set.range (g j))
+def CircleMidsets.Bing.Mark.Good.{u} : {X : Type u} → [inst : MetricSpace X] → Bing.Mark X → Set X → (X → F2) → Prop :=
+fun {X} [MetricSpace X] m U f => Bing.Steady (U ∩ m.P) f ∧ Bing.Steady (U ∩ m.Q) fun x => f x - m.w x
+structure CircleMidsets.Bing.Mark.Escape.{u} {X : Type u} [MetricSpace X] (m : Bing.Mark X) (S T : ℕ → Set X) : Prop
+number of parameters: 5
+fields:
+  CircleMidsets.Bing.Mark.Escape.bad : ∀ (i : ℕ), ¬m.Splits (S i)
+  CircleMidsets.Bing.Mark.Escape.pre : ∀ (i : ℕ), IsPreconnected (S i)
+  CircleMidsets.Bing.Mark.Escape.cover : (m.P ∪ m.Q)ᶜ ⊆ T 0
+  CircleMidsets.Bing.Mark.Escape.misses : ∀ (i : ℕ), Disjoint (S i) (T i)
+  CircleMidsets.Bing.Mark.Escape.grows : ∀ (i : ℕ), T i ⊆ interior (T (i + 1))
+  CircleMidsets.Bing.Mark.Escape.base : (T 0).Nonempty
+  CircleMidsets.Bing.Mark.Escape.joined : ∀ (i : ℕ), IsPreconnected (T i)
+  CircleMidsets.Bing.Mark.Escape.dense : Dense (⋃ i, T i)
+  CircleMidsets.Bing.Mark.Escape.bound : Bing.Mark.Pieces S
+constructor:
+  CircleMidsets.Bing.Mark.Escape.mk.{u} {X : Type u} [MetricSpace X] {m : Bing.Mark X} {S T : ℕ → Set X}
+    (bad : ∀ (i : ℕ), ¬m.Splits (S i)) (pre : ∀ (i : ℕ), IsPreconnected (S i)) (cover : (m.P ∪ m.Q)ᶜ ⊆ T 0)
+    (misses : ∀ (i : ℕ), Disjoint (S i) (T i)) (grows : ∀ (i : ℕ), T i ⊆ interior (T (i + 1))) (base : (T 0).Nonempty)
+    (joined : ∀ (i : ℕ), IsPreconnected (T i)) (dense : Dense (⋃ i, T i)) (bound : Bing.Mark.Pieces S) : m.Escape S T
+def CircleMidsets.Bing.Mark.Pieces.{u} : {X : Type u} → [MetricSpace X] → (ℕ → Set X) → Prop :=
+fun {X} [MetricSpace X] S =>
+  ∀ (x : X),
+    ∀ V ∈ nhds x,
+      ∃ U ∈ nhds x,
+        ∃ W ⊆ V,
+          IsClosed W ∧
+            ∃ n H,
+              ∀ᶠ (i : ℕ) in Filter.atTop, S i ∩ U ⊆ ⋃ j, H j i ∧ ∀ (j : Fin n), H j i ⊆ S i ∩ W ∧ IsPreconnected (H j i)
+def CircleMidsets.Bing.Menger.Strong.{u} : {X : Type u} → [MetricSpace X] → ℕ → Set X → Set X → Set X → Prop :=
+fun {X} [MetricSpace X] n P Q G =>
+  ∀ (F : Finset X), F.card < n → ∃ x ∈ P ∩ (G \ ↑F), ∃ y ∈ Q, y ∈ connectedComponentIn (G \ ↑F) x
+structure CircleMidsets.Bing.Mark.Link.{u} {X : Type u} [MetricSpace X] (W E G : Set X) (f : ↑unitInterval → X) : Prop
+number of parameters: 6
+fields:
+  CircleMidsets.Bing.Mark.Link.emb : Topology.IsEmbedding f
+  CircleMidsets.Bing.Mark.Link.inside : Set.range f ⊆ G
+  CircleMidsets.Bing.Mark.Link.start : f 0 ∈ W
+  CircleMidsets.Bing.Mark.Link.finish : f 1 ∈ E
+  CircleMidsets.Bing.Mark.Link.leaves : ∀ (i : ↑unitInterval), f i ∈ W → i = 0
+  CircleMidsets.Bing.Mark.Link.enters : ∀ (i : ↑unitInterval), f i ∈ E → i = 1
+constructor:
+  CircleMidsets.Bing.Mark.Link.mk.{u} {X : Type u} [MetricSpace X] {W E G : Set X} {f : ↑unitInterval → X}
+    (emb : Topology.IsEmbedding f) (inside : Set.range f ⊆ G) (start : f 0 ∈ W) (finish : f 1 ∈ E)
+    (leaves : ∀ (i : ↑unitInterval), f i ∈ W → i = 0) (enters : ∀ (i : ↑unitInterval), f i ∈ E → i = 1) :
+    Bing.Mark.Link W E G f
+CircleMidsets.Bing.component_injection.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X]
+  (m : HasSphericalMidsets X 2) (H : CohomologyData X) {U K : Set X} (o : IsOpen U) (c : IsConnected U) (k : IsClosed K)
+  (n : (U \ K).Nonempty) : ∃ f, Function.Injective f
+CircleMidsets.Bing.global_line_of_tiny.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [LocallyConnectedSpace X]
+  [ConnectedSpace X] (p : Bing.Pairs X)
+  (j :
+    ∀ (A B : Set X),
+      IsClosed A →
+        IsClosed B →
+          (A ∩ B).Subsingleton →
+            ∀ (x y : X),
+              y ∈ connectedComponentIn Aᶜ x → y ∈ connectedComponentIn Bᶜ x → y ∈ connectedComponentIn (A ∪ B)ᶜ x) :
+  Bing.NoLinearCut X
+CircleMidsets.Bing.cutLaws_of_line.{u} {X : Type u} [MetricSpace X] [LocallyConnectedSpace X] [CompactSpace X]
+  (l : Bing.NoLinearCut X) (sc : Bing.SeparatesCircles X) (j : Bing.UnionLaw X) : Bing.CutLaws X
+CircleMidsets.Bing.Mark.expose.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [ConnectedSpace X]
+  [LocallyConnectedSpace X] [Nontrivial X] (p : Bing.Pairs X) (m : Bing.Mark X) (c : IsPreconnected (m.P ∪ m.Q)ᶜ)
+  (bad : ¬m.Splits (m.P ∪ m.Q)) : ∃ J ⊆ m.P ∪ m.Q, Nonempty (↑J ≃ₜ ↑S1) ∧ ¬m.Splits J ∧ IsPreconnected Jᶜ
+CircleMidsets.Bing.Mark.equivSol.{u} {X : Type u} [MetricSpace X] (m : Bing.Mark X) (U : Set X) (o : IsOpen U) :
+  m.Splits U ↔ Bing.Mark.solution m.P m.Q m.w U
+CircleMidsets.Bing.Mark.exposed.{u} {X : Type u} [MetricSpace X] [CompactSpace X] [ConnectedSpace X]
+  [LocallyConnectedSpace X] [Nontrivial X] (p : ∀ (a b : X), a ≠ b → IsConnected {a, b}ᶜ) (P Q : Set X) (op : IsOpen P)
+  (oq : IsOpen Q) (c : IsPreconnected (P ∪ Q)ᶜ) (w : X → ZMod 2) (lc : Bing.Mark.locallyOn (P ∩ Q) w)
+  (n : ¬Bing.Mark.solution P Q w (P ∪ Q)) :
+  ∃ J ⊆ P ∪ Q,
+    Nonempty (↑J ≃ₜ ↑(Metric.sphere 0 1)) ∧
+      IsPreconnected Jᶜ ∧ ∀ (U : Set X), IsOpen U → J ⊆ U → ¬Bing.Mark.solution P Q w U
+def CircleMidsets.Bing.Mark.solution.{u} : {X : Type u} →
+  [MetricSpace X] → Set X → Set X → (X → ZMod 2) → Set X → Prop :=
+fun {X} [MetricSpace X] P Q w U =>
+  ∃ a b, Bing.Mark.locallyOn (U ∩ P) a ∧ Bing.Mark.locallyOn (U ∩ Q) b ∧ ∀ x ∈ U ∩ (P ∩ Q), a x - b x = w x
+def CircleMidsets.Bing.Mark.locallyOn.{u} : {X : Type u} → [MetricSpace X] → Set X → (X → ZMod 2) → Prop :=
+fun {X} [MetricSpace X] U f => ∀ x ∈ U, ∀ᶠ (y : X) in nhdsWithin x U, f y = f x
+def CircleMidsets.Bing.RegionComponents.{u} : {X : Type u} → [MetricSpace X] → Set X → Type (max 0 u) :=
+fun {X} [MetricSpace X] G => { C // ∃ x ∈ G, connectedComponentIn G x = C }

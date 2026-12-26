@@ -1,0 +1,27 @@
+Changing only the proof value of CircleMidsets.bing from 5183302 to its type 5183294
+Original SHA256 be76c2f4adbb851d2ff8c9368f6cbb0a381ee2f54abfb110fba447fbdf8c0bff
+lean4lean baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97
+Lean4Lean exit 1
+First line and final kernel message, omitting diagnostic backtraces
+PANIC at _private.Lean.Environment.0.Lean.EnvExtension.getStateImpl Lean.Environment:1376:4: invalid environment extension has been accessed
+uncaught exception: at CircleMidsets.bing: (kernel) declaration type mismatch, 'CircleMidsets.bing' has type
+  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+  Prop
+but it is expected to have type
+  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+  forall {X : Type.{u}} [inst._@.CircleMidsets.Bing.Characterization.3709605082._hygCtx._hyg.3 : MetricSpace.{u} X], CircleMidsets.BingCharacterization.{u} X inst._@.CircleMidsets.Bing.Characterization.3709605082._hygCtx._hyg.3
+Lean4Lean REJECTED invalid proof
+nanoda_bin 8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8
+Nanoda original exit 0
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 41748 declarations with no errors
+Nanoda mutated exit 101
+thread 'main' (27) panicked at src/tc.rs:955:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Nanoda REJECTED invalid proof

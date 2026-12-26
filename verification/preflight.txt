@@ -1,0 +1,5 @@
+PASS 172 module headers and line counts, longest lean/scripts/axioms.lean 819
+PASS identical theorem text, one Challenge placeholder, exact local comparison config
+PASS nine pinned Git packages and consistent Mathlib revision
+PASS recorded local comparison and altered-Challenge rejection, metadata digest
+These checks inspect files and existing records. They do not run Lean or authenticate the records.

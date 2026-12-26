@@ -1,0 +1,19 @@
+# auxiliary axiom
+# exit 1
+Resolving dependencies
+Building Challenge
+⚠ [2422/2423] Replayed Challenge
+warning: Challenge.lean:16:8: declaration uses `sorry`
+Build completed successfully (2423 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CircleMidsetsChallenge.sphere_midset_conjecture, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [2734/2735] Built Solution (1.9s)
+warning: Solution.lean:21:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (2735 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CircleMidsetsChallenge.sphere_midset_conjecture, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+error: Illegal axiom detected: 'CircleMidsetsChallenge.cheat'
