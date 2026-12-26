@@ -1,16 +1,17 @@
 # Circle Midsets, a Top Cohomology Class, and the Two-Sphere
 
-<!-- badges -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25646958.svg)](https://doi.org/10.5281/zenodo.25646958)
 [![Lean 4](https://img.shields.io/badge/Lean_4-main_theorem_formalized-2f6f4f.svg)](lean/)
 [![CI](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/actions/workflows/ci.yml/badge.svg)](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/actions/workflows/ci.yml)
 
 **Lucas Alves de Almeida** (independent researcher)
 
-**Main result.** Let $(X,d)$ be a compact metric space with at least two points. Suppose that for every two distinct points $a,b$ the *midset* $\{x\in X : d(x,a)=d(x,b)\}$ is homeomorphic to a circle. Then **$X$ is homeomorphic to the two-sphere**. This answers a question of Loveland (1977). The metric is arbitrary, and connectedness is proved rather than assumed. **The theorem is formalized in Lean 4 with Mathlib**, with no added axioms, together with a separate proof of Bing's 1946 characterization of the sphere.
+**Main result.** Let $(X,d)$ be a compact metric space with at least two points. Suppose that for every two distinct points $a,b$ the *midset* $\lbrace x\in X : d(x,a)=d(x,b)\rbrace$ is homeomorphic to a circle. Then **$X$ is homeomorphic to the two-sphere**. This answers a question of Loveland (1977). The metric is arbitrary, and connectedness is proved rather than assumed. **The theorem is formalized in Lean 4 with Mathlib**, with no added axioms, together with a separate proof of Bing's 1946 characterization of the sphere.
 
 | | |
 | --- | --- |
 | Paper (PDF, 54 pages) | [`paper/circle-midsets-two-sphere.pdf`](paper/circle-midsets-two-sphere.pdf) |
+| Zenodo | [doi:10.5281/zenodo.25646959](https://doi.org/10.5281/zenodo.25646959) (all versions: [10.5281/zenodo.25646958](https://doi.org/10.5281/zenodo.25646958)), published 26 December 2026 |
 | Lean formalization | [`lean/`](lean/); main theorem `CircleMidsets.unconditional` |
 | Statement to check | [`lean/Challenge.lean`](lean/Challenge.lean), 24 lines, Mathlib only |
 | Dependencies | [`DEPENDENCIES.md`](DEPENDENCIES.md) |
@@ -114,15 +115,18 @@ python3 verify.py --output ../my-run                          # full verifier, a
 
 ## How to cite
 
-<!-- cite -->
-Lucas Alves de Almeida, *Circle midsets, a top cohomology class, and the two-sphere*, preprint, 2026.
+Lucas Alves de Almeida, *Circle midsets, a top cohomology class, and the two-sphere*, preprint, Zenodo, 2026. [doi:10.5281/zenodo.25646958](https://doi.org/10.5281/zenodo.25646958).
+
+This DOI always resolves to the latest version. Version 1 is [10.5281/zenodo.25646959](https://doi.org/10.5281/zenodo.25646959).
 
 ```bibtex
 @misc{AlvesdeAlmeida2026circlemidsets,
-  author = {Alves de Almeida, Lucas},
-  title  = {Circle midsets, a top cohomology class, and the two-sphere},
-  year   = {2026},
-  note   = {Preprint},
-  url    = {https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere}
+  author    = {Alves de Almeida, Lucas},
+  title     = {Circle midsets, a top cohomology class, and the two-sphere},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint},
+  doi       = {10.5281/zenodo.25646958},
+  url       = {https://doi.org/10.5281/zenodo.25646958}
 }
 ```

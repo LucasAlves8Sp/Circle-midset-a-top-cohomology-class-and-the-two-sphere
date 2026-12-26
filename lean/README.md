@@ -1,8 +1,8 @@
 # The circle-midset theorem: Lean 4 formalization
 
-Lean 4 / Mathlib development accompanying the paper *Circle midsets, a top cohomology class, and the two-sphere* (Lucas Alves de Almeida, 23 December 2026).
+Lean 4 / Mathlib development accompanying the paper *Circle midsets, a top cohomology class, and the two-sphere* (Lucas Alves de Almeida, 23 December 2026), [doi:10.5281/zenodo.25646959](https://doi.org/10.5281/zenodo.25646959).
 
-**Theorem.** Let $X$ be a compact metric space with at least two points. If $\{x : d(x,a)=d(x,b)\}$ is homeomorphic to the circle for all $a\ne b$, then $X$ is homeomorphic to the two-sphere.
+**Theorem.** Let $X$ be a compact metric space with at least two points. If $\lbrace x : d(x,a)=d(x,b)\rbrace$ is homeomorphic to the circle for all $a\ne b$, then $X$ is homeomorphic to the two-sphere.
 
 ```lean
 theorem CircleMidsets.unconditional {X : Type u} [MetricSpace X] [CompactSpace X] [Nontrivial X]

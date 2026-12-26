@@ -22,8 +22,8 @@ sources:
     authors: ["Lucas Alves de Almeida"]
     type: paper
     relationship: formalizes
-    id: "https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/blob/main/paper/circle-midsets-two-sphere.pdf"
-    location: "Theorem A, Sections 2–9 and Appendices A–C"
+    id: "doi:10.5281/zenodo.25646959"
+    location: "Theorem A, Sections 2–9 and Appendices A–C. LaTeX source: https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere (paper/)"
     license: "CC-BY-4.0"
     author_endorsement: "participated"
     note: >-
