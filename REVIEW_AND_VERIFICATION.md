@@ -1,6 +1,6 @@
 # Review and verification
 
-What the Lean code covers, which checks were run, and what is still open. The paper is the version of 23 December 2026 in [`paper/`](paper/).
+What the Lean code covers, which checks were run, and what is still open. The paper is the version of 23 December 2026 in [`paper/`](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/tree/main/paper).
 
 ## 1. Outcome
 

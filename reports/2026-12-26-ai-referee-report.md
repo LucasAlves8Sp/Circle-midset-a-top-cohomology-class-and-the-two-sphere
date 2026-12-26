@@ -1,6 +1,6 @@
 # Independent adversarial audit of *The circle-midset conjecture for compact metric spaces*
 
-> **Note for this repository.** This report covers the Lean archive before publication. The paper was not in that archive, so the report lists it as unavailable; it is now in [`paper/`](../paper/). The logs it cites are in [`verification/ai-referee/`](../verification/ai-referee/), except for some bulky ones that are not included. [`REVIEW_AND_VERIFICATION.md`](../REVIEW_AND_VERIFICATION.md#6-status-of-the-referees-findings) records what has been done about each finding.
+> **Note for this repository.** This report covers the Lean archive before publication. The paper was not in that archive, so the report lists it as unavailable; it is now in [`paper/`](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/tree/main/paper). The logs it cites are in [`verification/ai-referee/`](../verification/ai-referee/), except for some bulky ones that are not included. [`REVIEW_AND_VERIFICATION.md`](../REVIEW_AND_VERIFICATION.md#6-status-of-the-referees-findings) records what has been done about each finding.
 
 **Object:** `Circle_Midsets_Palomar.zip` (Lucas Alves de Almeida), SHA-256 `07c42de959792d8eb29c33f5a26bac1512ba33c7c5bfa4bce15b7886684e6287`
 **Audit dates:** 25–26 December 2026. **Auditor:** Claude (Opus 5.6), an AI system, in one session, on a 2-core, 8 GB Linux machine.

@@ -6,11 +6,13 @@
 
 **Lucas Alves de Almeida** (independent researcher)
 
+> **This is the `palomar` branch**, prepared for the [Palomar registry](https://palomar-registry.org/). It holds the Lean project and its records under a single licence, Apache-2.0. The paper is on the [`main` branch](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere) under CC BY 4.0. The Lean files are the same on both.
+
 **Main result.** Let $(X,d)$ be a compact metric space with at least two points. Suppose that for every two distinct points $a,b$ the *midset* $\lbrace x\in X : d(x,a)=d(x,b)\rbrace$ is homeomorphic to a circle. Then **$X$ is homeomorphic to the two-sphere**. This answers a question of Loveland (1977). The metric is arbitrary, and connectedness is proved rather than assumed. **The theorem is formalized in Lean 4 with Mathlib**, with no added axioms, together with a separate proof of Bing's 1946 characterization of the sphere.
 
 | | |
 | --- | --- |
-| Paper (PDF, 54 pages) | [`paper/circle-midsets-two-sphere.pdf`](paper/circle-midsets-two-sphere.pdf) |
+| Paper (PDF, 54 pages) | [`paper/circle-midsets-two-sphere.pdf`](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/blob/main/paper/circle-midsets-two-sphere.pdf) |
 | Zenodo | [doi:10.5281/zenodo.25646959](https://doi.org/10.5281/zenodo.25646959) (all versions: [10.5281/zenodo.25646958](https://doi.org/10.5281/zenodo.25646958)), published 26 December 2026 |
 | Lean formalization | [`lean/`](lean/); main theorem `CircleMidsets.unconditional` |
 | Statement to check | [`lean/Challenge.lean`](lean/Challenge.lean), 24 lines, Mathlib only |
@@ -84,7 +86,7 @@ Details, logs and limits are in [`REVIEW_AND_VERIFICATION.md`](REVIEW_AND_VERIFI
 
 | Path | Description |
 | --- | --- |
-| [`paper/`](paper/) | The paper: PDF and LaTeX source |
+| [`paper/`](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/tree/main/paper) | The paper: PDF and LaTeX source |
 | [`lean/`](lean/) | Lean project; start with [`lean/README.md`](lean/README.md) |
 | [`DEPENDENCIES.md`](DEPENDENCIES.md) | Pinned packages, tools, reused code and theorem dependencies |
 | [`REVIEW_AND_VERIFICATION.md`](REVIEW_AND_VERIFICATION.md) | Coverage of the paper, checks performed, known limits |
@@ -92,7 +94,7 @@ Details, logs and limits are in [`REVIEW_AND_VERIFICATION.md`](REVIEW_AND_VERIFI
 | [`tools/`](tools/) | Supplementary checking scripts (`nanoda.json` is a configuration file for them) |
 | [`reports/`](reports/) | AI audits, in date order |
 | [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) | How AI systems were used |
-| [`LICENSE.md`](LICENSE.md) | CC BY 4.0 for the paper and documents; Apache-2.0 for the code |
+| [`LICENSE`](LICENSE) | Apache-2.0 for everything on this branch |
 
 ## Building
 
@@ -106,7 +108,6 @@ lake comparator --config comparator.json                      # needs bubblewrap
 python3 verify.py --output ../my-run                          # full verifier, about 25 minutes
 ```
 
-**Paper.** In `paper/`, run `latexmk -pdf circle-midsets-two-sphere.tex`.
 
 ## Related work by the author
 
