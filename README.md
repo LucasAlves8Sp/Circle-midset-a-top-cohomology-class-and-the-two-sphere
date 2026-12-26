@@ -1,6 +1,8 @@
 # Circle Midsets, a Top Cohomology Class, and the Two-Sphere
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25646958.svg)](https://doi.org/10.5281/zenodo.25646958)
+[![Hexagon](https://img.shields.io/badge/hexagon-2612.08155_(under_review)-9ca3af.svg)](https://hexagonmath.org/)
+[![Palomar](https://img.shields.io/badge/Palomar-submitted-9ca3af.svg)](https://palomar-registry.org/)
 [![Lean 4](https://img.shields.io/badge/Lean_4-main_theorem_formalized-2f6f4f.svg)](lean/)
 [![CI](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/actions/workflows/ci.yml/badge.svg)](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/actions/workflows/ci.yml)
 
@@ -12,6 +14,8 @@
 | --- | --- |
 | Paper (PDF, 54 pages) | [`paper/circle-midsets-two-sphere.pdf`](paper/circle-midsets-two-sphere.pdf) |
 | Zenodo | [doi:10.5281/zenodo.25646959](https://doi.org/10.5281/zenodo.25646959) (all versions: [10.5281/zenodo.25646958](https://doi.org/10.5281/zenodo.25646958)), published 26 December 2026 |
+| Hexagon preprint | hexagon:2612.08155 [math.GN], submitted 26 December 2026, awaiting moderation |
+| Palomar | submitted 26 December 2026, **not registered yet**: commit [`751bd07`](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/tree/751bd07c94211bd034d8ab07859a63a1d3f06d42) (branch [`palomar`](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/tree/palomar)), [verification run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51897786447) |
 | Lean formalization | [`lean/`](lean/); main theorem `CircleMidsets.unconditional` |
 | Statement to check | [`lean/Challenge.lean`](lean/Challenge.lean), 24 lines, Mathlib only |
 | Dependencies | [`DEPENDENCIES.md`](DEPENDENCIES.md) |
@@ -77,6 +81,7 @@ The [full table](REVIEW_AND_VERIFICATION.md#2-coverage-paper--lean) covers the n
 | `lake comparator --paranoid`, sandboxed | accepted by Lean's kernel, lean4lean, nanoda, con-leche and con-ron |
 | Full verifier with two kernel replays of all 151 modules | passed |
 | Altered statements and proofs (negative controls) | rejected, as they should be |
+| GitHub Actions: build, sandboxed Comparator with every kernel, negative control, full verifier | [passed](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/actions/runs/51896793084), 26 December 2026 |
 
 Details, logs and limits are in [`REVIEW_AND_VERIFICATION.md`](REVIEW_AND_VERIFICATION.md).
 
@@ -117,7 +122,7 @@ python3 verify.py --output ../my-run                          # full verifier, a
 
 Lucas Alves de Almeida, *Circle midsets, a top cohomology class, and the two-sphere*, preprint, Zenodo, 2026. [doi:10.5281/zenodo.25646958](https://doi.org/10.5281/zenodo.25646958).
 
-This DOI always resolves to the latest version. Version 1 is [10.5281/zenodo.25646959](https://doi.org/10.5281/zenodo.25646959).
+This DOI always resolves to the latest version. Version 1 is [10.5281/zenodo.25646959](https://doi.org/10.5281/zenodo.25646959). Also submitted to Hexagon as hexagon:2612.08155 (awaiting moderation).
 
 ```bibtex
 @misc{AlvesdeAlmeida2026circlemidsets,

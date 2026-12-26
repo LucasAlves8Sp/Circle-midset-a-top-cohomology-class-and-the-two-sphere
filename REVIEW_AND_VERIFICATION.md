@@ -104,7 +104,9 @@ The Comparator logs in [`verification/comparison/`](verification/comparison/) ar
 
 **Limits.** The external checkers all read the output of one exporter. Saved logs can be forged by someone who also rewrites their checksums, so rebuild the project if it matters to you. No tool can tell whether a formal statement means what the English says.
 
-**Continuous integration.** The [workflow](.github/workflows/ci.yml) repeats the build, the sandboxed Comparator runs, one negative control and the full verifier on GitHub's machines.
+**Continuous integration.** The [workflow](.github/workflows/ci.yml) repeats the build, the sandboxed Comparator runs, one negative control and the full verifier on GitHub's machines. The [run of 26 December 2026](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/actions/runs/51896793084) passed every job.
+
+**Palomar.** Commit [`751bd07`](https://github.com/LucasAlves8Sp/Circle-midset-a-top-cohomology-class-and-the-two-sphere/tree/751bd07c94211bd034d8ab07859a63a1d3f06d42) of the `palomar` branch, which has the same Lean files, was submitted on 26 December 2026. It is not registered yet.
 
 ## 5. Reviews
 
